@@ -312,6 +312,9 @@ html{scroll-padding-bottom:calc(var(--navh) + 16px + env(safe-area-inset-bottom)
 }
 .textlink{display:block;width:100%;text-align:left;background:var(--wh);color:var(--g7);font-weight:600;min-height:48px;padding:10px 16px;line-height:1.3;}
 .treenote{margin:16px 0 0;font-weight:600;}
+.dmgfig{margin:12px 0 4px;}.dmgfig img{display:block;width:100%;height:auto;border-radius:var(--rad);margin-bottom:5px;}
+.fold .yl{margin:0 0 8px;}
+@media(max-width:799px){#mod-lawn .inner-tabs{flex-wrap:wrap;overflow:visible;gap:0 22px;}}
 </style>
 </head>
 <body>
@@ -371,6 +374,7 @@ html{scroll-padding-bottom:calc(var(--navh) + 16px + env(safe-area-inset-bottom)
       <div class="fres" id="find-res">
         <div class="fhead"><h3 id="find-title" aria-live="polite"></h3><button type="button" class="textbtn" id="find-clear" onclick="finder.picks=[];renderFinder()">Clear signs</button></div>
         <div id="find-list" style="margin-bottom:14px;padding-top:8px;"></div>
+        <button type="button" class="fold textlink" id="find-heat" onclick="visit('#lawn/lg-heat')">Footprints or wheel tracks stay? Check for heat stress</button>
         <button type="button" class="fold textlink" id="find-dormant" onclick="visit('#lawn/lg-summer')">Brown all over in summer? Check if it is dormant or dead</button>
         <div class="ibox" id="find-tree"><strong>For reference only.</strong> Technicians do not treat trees or shrubs.</div>
         <div class="wbox">These are possible matches, not a diagnosis. Confirm the ID before you treat. If you are not sure, take clear photos and ask.</div>
@@ -445,6 +449,7 @@ html{scroll-padding-bottom:calc(var(--navh) + 16px + env(safe-area-inset-bottom)
         <button class="fbtn" onclick="filterGrid('bw-grid',this,'hard')">Difficult to control</button>
       </div>
       <details class="fold"><summary>Yellow flower? Snap the stem first</summary><div class="yc"></div></details>
+      <details class="fold"><summary>Round leaves? Find the stalk</summary><div class="yl"><p>Flip a leaf over and see where the stalk joins it. Dollarweed source: Clemson HGIC.</p><div class="ylw"><table><thead><tr><th>Weed</th><th>Stalk joins at</th><th>Also look for</th></tr></thead><tbody><tr><th scope="row">Dollarweed</th><td>Center of the leaf, like an umbrella</td><td>Shiny leaf, wet soil, no mint smell</td></tr><tr><th scope="row">Ground ivy</th><td>Notch at the leaf edge</td><td>Square stem, minty when crushed</td></tr><tr><th scope="row">Dichondra</th><td>Leaf edge</td><td>Smooth edge with no scallops, kidney-shaped</td></tr></tbody></table></div></div></details>
       <div class="card-grid" id="bw-grid"></div>
     </div>
     <div id="bw-timing" class="inner-section">
@@ -635,10 +640,12 @@ html{scroll-padding-bottom:calc(var(--navh) + 16px + env(safe-area-inset-bottom)
   <div class="main">
     <button type="button" class="backlink" onclick="showMod('home')">&lsaquo; All modules</button>
     <div class="mod-header">
-      <div><h2>Lawn Grasses &amp; Summer Stress</h2><p>Transition zone | Southern Indiana | Cool-season lawns</p></div>
+      <div><h2>Lawn Grasses &amp; Summer Stress</h2><p>Transition zone | Southern Indiana | Cool-season and warm-season lawns</p></div>
     </div>
     <div class="inner-tabs">
       <button class="inner-tab active" onclick="showInner('lg','lg-id',this)">Grass ID</button>
+      <button class="inner-tab" onclick="showInner('lg','lg-warm',this)">Bermuda vs. zoysia</button>
+      <button class="inner-tab" onclick="showInner('lg','lg-heat',this)">Heat stress</button>
       <button class="inner-tab" onclick="showInner('lg','lg-summer',this)">Dormant or dead?</button>
       <button class="inner-tab" onclick="showInner('lg','lg-help',this)">What to do</button>
       <button class="inner-tab" onclick="showInner('lg','lg-quiz',this)">Quiz</button>
@@ -651,20 +658,86 @@ html{scroll-padding-bottom:calc(var(--navh) + 16px + env(safe-area-inset-bottom)
           <li>Look at the tip. Shaped like the front of a boat means a bluegrass. Pointed means fescue, ryegrass, or bentgrass.</li>
           <li>Feel the edge and the ribs. Stiff, coarse, and rough means tall fescue.</li>
           <li>Turn the blade over and check the base. A shiny back and a purple-pink base mean ryegrass.</li>
-          <li>Look for runners. Puffy patches with runners on top of the soil are bentgrass or rough bluegrass.</li>
+          <li>Look for runners. Soft, puffy patches are bentgrass or rough bluegrass. Tough, wiry runners are bermudagrass or zoysia.</li>
         </ul></details>
       <div class="frow">
         <button class="fbtn on" onclick="filterGrid('lg-grid',this,'all')">All</button>
         <button class="fbtn" onclick="filterGrid('lg-grid',this,'holds')">Holds up best</button>
         <button class="fbtn" onclick="filterGrid('lg-grid',this,'dormant')">Goes dormant</button>
         <button class="fbtn" onclick="filterGrid('lg-grid',this,'dies')">Often thins or dies</button>
+        <button class="fbtn" onclick="filterGrid('lg-grid',this,'warm')">Brown in winter</button>
       </div>
       <div class="card-grid" id="lg-grid"></div>
       <h3 style="margin-top:20px;">Three close-up clues</h3>
       <p class="sub">Tap a photo for what it tells you.</p>
       <div class="card-grid" id="lg-clues"></div>
-      <div class="yl"><h3>Side by side</h3><p>Pull one shoot and check it from the tip down. To check the bud, slice across the shoot or roll it in your fingers. Folded feels flat. Rolled feels round.</p><div class="ylw"><table><thead><tr><th>Grass</th><th>Leaf tip</th><th>New leaf in the bud</th><th>Blade</th><th>How it spreads</th></tr></thead><tbody><tr><td><strong>Turf-type tall fescue</strong></td><td>Pointed</td><td>Rolled</td><td>Stiff, heavy ribs, rough edges</td><td>Clumps, very little spread</td></tr><tr><td><strong>Kentucky bluegrass</strong></td><td>Boat-shaped</td><td>Folded</td><td>Smooth, "train tracks" down the middle</td><td>Underground rhizomes</td></tr><tr><td><strong>Perennial ryegrass</strong></td><td>Pointed</td><td>Folded</td><td>Shiny back, one main vein, purple-pink base</td><td>Clumps</td></tr><tr><td><strong>Fine fescue</strong></td><td>Needle-like</td><td>Folded</td><td>Thin as a pine needle, purple base</td><td>Clumps or slow spread</td></tr><tr><td><strong>Creeping bentgrass</strong></td><td>Sharp point</td><td>Rolled</td><td>Soft, blue-green, tall ligule</td><td>Runners on top of the soil</td></tr><tr><td><strong>Rough bluegrass</strong></td><td>Boat-shaped</td><td>Folded</td><td>Shiny, light yellow-green</td><td>Runners on top of the soil</td></tr><tr><td><strong>Annual bluegrass</strong></td><td>Boat-shaped</td><td>Folded</td><td>Light green, often wrinkled</td><td>Mostly clumps and seed</td></tr></tbody></table></div></div>
-      <div class="ibox" style="margin-top:14px;">Zoysia and bermudagrass do the opposite. They stay green in summer heat and turn straw-brown from about October to mid-April (UK). A brown lawn in January may be perfectly healthy zoysia.</div>
+      <div class="yl"><h3>Side by side</h3><p>Pull one shoot and check it from the tip down. To check the bud, slice across the shoot or roll it in your fingers. Folded feels flat. Rolled feels round.</p><div class="ylw"><table><thead><tr><th>Grass</th><th>Leaf tip</th><th>New leaf in the bud</th><th>Blade</th><th>How it spreads</th></tr></thead><tbody><tr><td><strong>Turf-type tall fescue</strong></td><td>Pointed</td><td>Rolled</td><td>Stiff, heavy ribs, rough edges</td><td>Clumps, very little spread</td></tr><tr><td><strong>Kentucky bluegrass</strong></td><td>Boat-shaped</td><td>Folded</td><td>Smooth, "train tracks" down the middle</td><td>Underground rhizomes</td></tr><tr><td><strong>Perennial ryegrass</strong></td><td>Pointed</td><td>Folded</td><td>Shiny back, one main vein, purple-pink base</td><td>Clumps</td></tr><tr><td><strong>Fine fescue</strong></td><td>Needle-like</td><td>Folded</td><td>Thin as a pine needle, purple base</td><td>Clumps or slow spread</td></tr><tr><td><strong>Creeping bentgrass</strong></td><td>Sharp point</td><td>Rolled</td><td>Soft, blue-green, tall ligule</td><td>Runners on top of the soil</td></tr><tr><td><strong>Rough bluegrass</strong></td><td>Boat-shaped</td><td>Folded</td><td>Shiny, light yellow-green</td><td>Runners on top of the soil</td></tr><tr><td><strong>Annual bluegrass</strong></td><td>Boat-shaped</td><td>Folded</td><td>Light green, often wrinkled</td><td>Mostly clumps and seed</td></tr><tr><td><strong>Bermudagrass</strong></td><td>Sharp point</td><td>Folded, hard to see</td><td>Fine and soft, no clear mid-vein</td><td>Fast runners above and below ground</td></tr><tr><td><strong>Zoysiagrass</strong></td><td>Sharp, steeple-like</td><td>Rolled</td><td>Stiff, with small hairs on top</td><td>Slow runners above and below ground</td></tr></tbody></table></div></div>
+      <div class="ibox" style="margin-top:14px;">Bermudagrass and zoysia do the opposite of the others. They stay green in summer heat and turn straw-brown from about October to mid-April (UK). Open the Bermuda vs. zoysia tab to tell them apart.</div>
+    </div>
+    <div id="lg-warm" class="inner-section">
+      <div class="ibox">Bermudagrass and zoysia are warm-season grasses. They love summer heat and turn tan in winter. In some yards they are the lawn. In others they are the weed. Know which before you treat.</div>
+      <h3>Fastest check: the shoot angle</h3>
+      <p class="sub">Find a runner at the edge of a bed or sidewalk. Look at how the shoots come off it. Source: UK AGR-251.</p>
+      <div class="dgrid2" style="margin-top:8px;">
+        <div class="dcard"><div class="dtitle" style="color:#0b6138;">Bermudagrass: about 45 degrees</div><svg viewBox="0 0 300 120" role="img" aria-label="Bermudagrass runner with shoots at about 45 degrees" style="width:100%;max-width:340px;display:block;margin:0 auto;"><rect x="0" y="92" width="300" height="28" fill="#d6c3a3"/><line x1="8" y1="88" x2="292" y2="88" stroke="#8a5a2b" stroke-width="6" stroke-linecap="round"/><line x1="50" y1="88" x2="93.8" y2="44.2" stroke="#2f8f4a" stroke-width="5" stroke-linecap="round"/><line x1="74.1" y1="63.9" x2="80.5" y2="42.8" stroke="#2f8f4a" stroke-width="3" stroke-linecap="round"/><line x1="85.1" y1="52.9" x2="106.1" y2="46.5" stroke="#2f8f4a" stroke-width="3" stroke-linecap="round"/><line x1="48" y1="92" x2="44" y2="110" stroke="#7a5a34" stroke-width="1.5"/><line x1="50" y1="92" x2="50" y2="110" stroke="#7a5a34" stroke-width="1.5"/><line x1="52" y1="92" x2="56" y2="110" stroke="#7a5a34" stroke-width="1.5"/><circle cx="50" cy="88" r="5" fill="#5f3b17"/><line x1="125" y1="88" x2="168.8" y2="44.2" stroke="#2f8f4a" stroke-width="5" stroke-linecap="round"/><line x1="149.1" y1="63.9" x2="155.5" y2="42.8" stroke="#2f8f4a" stroke-width="3" stroke-linecap="round"/><line x1="160.1" y1="52.9" x2="181.1" y2="46.5" stroke="#2f8f4a" stroke-width="3" stroke-linecap="round"/><line x1="123" y1="92" x2="119" y2="110" stroke="#7a5a34" stroke-width="1.5"/><line x1="125" y1="92" x2="125" y2="110" stroke="#7a5a34" stroke-width="1.5"/><line x1="127" y1="92" x2="131" y2="110" stroke="#7a5a34" stroke-width="1.5"/><circle cx="125" cy="88" r="5" fill="#5f3b17"/><line x1="200" y1="88" x2="243.8" y2="44.2" stroke="#2f8f4a" stroke-width="5" stroke-linecap="round"/><line x1="224.1" y1="63.9" x2="230.5" y2="42.8" stroke="#2f8f4a" stroke-width="3" stroke-linecap="round"/><line x1="235.1" y1="52.9" x2="256.1" y2="46.5" stroke="#2f8f4a" stroke-width="3" stroke-linecap="round"/><line x1="198" y1="92" x2="194" y2="110" stroke="#7a5a34" stroke-width="1.5"/><line x1="200" y1="92" x2="200" y2="110" stroke="#7a5a34" stroke-width="1.5"/><line x1="202" y1="92" x2="206" y2="110" stroke="#7a5a34" stroke-width="1.5"/><circle cx="200" cy="88" r="5" fill="#5f3b17"/><path d="M226 88 A26 26 0 0 0 218.4 69.6" fill="none" stroke="#b91c1c" stroke-width="2.5"/><text x="240" y="70" font-size="17" font-weight="700" fill="#b91c1c">45&#176;</text></svg><p class="gw-p">Shoots lean away from the runner.</p></div>
+        <div class="dcard"><div class="dtitle" style="color:#0b6138;">Zoysia: about 90 degrees</div><svg viewBox="0 0 300 120" role="img" aria-label="Zoysia runner with shoots at about 90 degrees" style="width:100%;max-width:340px;display:block;margin:0 auto;"><rect x="0" y="92" width="300" height="28" fill="#d6c3a3"/><line x1="8" y1="88" x2="292" y2="88" stroke="#8a5a2b" stroke-width="6" stroke-linecap="round"/><line x1="50" y1="88" x2="50.0" y2="26.0" stroke="#2f8f4a" stroke-width="5" stroke-linecap="round"/><line x1="50.0" y1="53.9" x2="39.7" y2="34.5" stroke="#2f8f4a" stroke-width="3" stroke-linecap="round"/><line x1="50.0" y1="38.4" x2="60.3" y2="19.0" stroke="#2f8f4a" stroke-width="3" stroke-linecap="round"/><line x1="48" y1="92" x2="44" y2="110" stroke="#7a5a34" stroke-width="1.5"/><line x1="50" y1="92" x2="50" y2="110" stroke="#7a5a34" stroke-width="1.5"/><line x1="52" y1="92" x2="56" y2="110" stroke="#7a5a34" stroke-width="1.5"/><circle cx="50" cy="88" r="5" fill="#5f3b17"/><line x1="125" y1="88" x2="125.0" y2="26.0" stroke="#2f8f4a" stroke-width="5" stroke-linecap="round"/><line x1="125.0" y1="53.9" x2="114.7" y2="34.5" stroke="#2f8f4a" stroke-width="3" stroke-linecap="round"/><line x1="125.0" y1="38.4" x2="135.3" y2="19.0" stroke="#2f8f4a" stroke-width="3" stroke-linecap="round"/><line x1="123" y1="92" x2="119" y2="110" stroke="#7a5a34" stroke-width="1.5"/><line x1="125" y1="92" x2="125" y2="110" stroke="#7a5a34" stroke-width="1.5"/><line x1="127" y1="92" x2="131" y2="110" stroke="#7a5a34" stroke-width="1.5"/><circle cx="125" cy="88" r="5" fill="#5f3b17"/><line x1="200" y1="88" x2="200.0" y2="26.0" stroke="#2f8f4a" stroke-width="5" stroke-linecap="round"/><line x1="200.0" y1="53.9" x2="189.7" y2="34.5" stroke="#2f8f4a" stroke-width="3" stroke-linecap="round"/><line x1="200.0" y1="38.4" x2="210.3" y2="19.0" stroke="#2f8f4a" stroke-width="3" stroke-linecap="round"/><line x1="198" y1="92" x2="194" y2="110" stroke="#7a5a34" stroke-width="1.5"/><line x1="200" y1="92" x2="200" y2="110" stroke="#7a5a34" stroke-width="1.5"/><line x1="202" y1="92" x2="206" y2="110" stroke="#7a5a34" stroke-width="1.5"/><circle cx="200" cy="88" r="5" fill="#5f3b17"/><path d="M226 88 A26 26 0 0 0 200.0 62.0" fill="none" stroke="#b91c1c" stroke-width="2.5"/><text x="228" y="70" font-size="17" font-weight="700" fill="#b91c1c">90&#176;</text></svg><p class="gw-p">Shoots stand straight up from the runner.</p></div>
+        </div>
+      <h3 style="margin-top:18px;">See the difference</h3>
+      <p class="sub">Tap a photo for what to notice.</p>
+      <div class="card-grid" id="lg-wpics"></div>
+      <div class="yl"><h3>Runners side by side</h3><p>Stolons run on top of the soil. Rhizomes run under it.</p><div class="ylw"><table><thead><tr><th>Check</th><th>Bermudagrass</th><th>Zoysiagrass</th></tr></thead><tbody><tr><td><strong>Shoot angle</strong></td><td>About 45 degrees. Shoots lean</td><td>About 90 degrees. Shoots stand straight up</td></tr><tr><td><strong>At the joints</strong></td><td>Slimmer, with less husk</td><td>Often covered in dry, papery husks</td></tr><tr><td><strong>Growing tip below ground</strong></td><td>Scaly and pointed</td><td>Hard and spear-like</td></tr><tr><td><strong>How it runs</strong></td><td>Long and fast, over soil, curbs, and mulch</td><td>Slower and closer. Makes a thick, tight mat</td></tr><tr><td><strong>What is the same</strong></td><td>Both have runners above ground (stolons) and below ground (rhizomes), and both root at the joints</td><td>The same is true for zoysia</td></tr></tbody></table></div></div>
+      <div class="yl"><h3>General look side by side</h3><p>Varieties differ, so use more than one clue.</p><div class="ylw"><table><thead><tr><th>Check</th><th>Bermudagrass</th><th>Zoysiagrass</th></tr></thead><tbody><tr><td><strong>From the curb</strong></td><td>Fine, low, and tight. Creeps over curbs and into beds</td><td>Thick, upright, and even, like a carpet</td></tr><tr><td><strong>Blade</strong></td><td>Narrow, about 1/16 to 1/8 inch. Soft</td><td>About 1/12 to 1/6 inch on lawn types. Stiff, with a sharp tip</td></tr><tr><td><strong>Drag your hand across it</strong></td><td>Gives way easily</td><td>Pushes back. It feels stiff</td></tr><tr><td><strong>Hairs on top of the blade</strong></td><td>Few or none</td><td>Small hairs that stand up, best seen near the base</td></tr><tr><td><strong>New leaf in the bud</strong></td><td>Folded, but hard to see</td><td>Rolled</td></tr><tr><td><strong>Shade</strong></td><td>Thins out badly</td><td>Takes some shade</td></tr><tr><td><strong>Spread</strong></td><td>Fast. Very hard to keep out of beds</td><td>Slow. Plugs can take 3 to 5 years to fill a lawn</td></tr><tr><td><strong>Winter</strong></td><td>Tan from about late October to April or May</td><td>Tan from mid to late October. Greens up from late April to mid-May here</td></tr><tr><td><strong>Seedhead</strong></td><td>3 to 5 thin fingers from one point</td><td>One single spike</td></tr></tbody></table></div></div>
+      <h3 style="margin-top:18px;">What it means for your stop</h3>
+      <div class="card">
+<div class="ditem"><strong>Brown in winter is normal.</strong> A tan bermuda or zoysia lawn in January is usually just dormant. You will know for sure at spring green-up.</div>
+<div class="ditem"><strong>Same program for every lawn.</strong> Every lawn gets a selective herbicide and a slow-release granular fertilizer. We do not run a separate program for bermudagrass or zoysia.</div>
+<div class="ditem"><strong>The label still decides.</strong> Selective means it spares the grasses listed on its label, not every grass. The lawn you are on has to be listed on the product you are using. Purdue lists mesotrione (Tenacity) as not registered on bermudagrass or zoysia. Triclopyr, topramezone, and fenoxaprop can injure bermudagrass, and fenoxaprop used alone can injure zoysia. If the grass is not on the label, skip that product and call the office.</div>
+<div class="ditem"><strong>Slow to green up?</strong> That is normal. Zoysia here is not fully green until about mid-May.</div>
+<div class="ditem"><strong>We do not overseed zoysia with tall fescue.</strong> Do not offer it, even if the lawn is thin or tan. If the customer asks, send it to the office.</div>
+<div class="ditem"><strong>Know the diseases.</strong> Zoysia gets large patch in cool, wet spring and fall weather. Bermudagrass can get spring dead spot.</div>
+<div class="ditem"><strong>Bermudagrass can winterkill.</strong> UK says the risk goes up below 15F with little snow cover. Zoysia handles our winters better.</div>
+      </div>
+      <div class="credit-notice" style="margin-top:14px;">Sources: UK AGR-251 (grass ID), UK AGR-52 (choosing a grass), Purdue AY-6 (zoysia), Purdue TURF-46 and Turf Tips, NC State TurfFiles, University of Tennessee W159-H, University of Florida EP646.</div>
+    </div>
+    <div id="lg-heat" class="inner-section">
+      <div class="ibox">Tall fescue, bluegrass, and ryegrass like air temperatures of about 65F to 75F. Stress starts when the air stays above 85F. Heat and drought often hit together, but they are not the same problem.</div>
+      <h3>What heat does to the grass</h3>
+      <div class="card">
+<div class="ditem"><strong>It runs out of energy.</strong> Above about 87F, cool-season grass uses more energy than it makes (Purdue).</div>
+<div class="ditem"><strong>Roots go first.</strong> Roots start dying back before you see anything on top. Warm soil and warm nights make it worse (K-State).</div>
+<div class="ditem"><strong>Then the top thins.</strong> The lawn turns yellow and gets thinner, even if it is being watered.</div>
+      </div>
+      <h3 style="margin-top:18px;">First clue: the footprint test</h3>
+      <p class="sub">Walk across the lawn, then look back.</p>
+      <div class="dgrid2" style="margin-top:8px;">
+        <div class="dcard"><div class="dtitle" style="color:#0b6138;">Healthy: springs back</div><svg viewBox="0 0 300 120" role="img" aria-label="Blades standing back up after a footstep" style="width:100%;max-width:340px;display:block;margin:0 auto;"><rect x="0" y="96" width="300" height="24" fill="#d6c3a3"/><path d="M10 97 Q12 70 15 44" fill="none" stroke="#2f8f4a" stroke-width="4" stroke-linecap="round"/><path d="M20 97 Q18 70 15 51" fill="none" stroke="#2f8f4a" stroke-width="4" stroke-linecap="round"/><path d="M30 97 Q32 70 35 49" fill="none" stroke="#2f8f4a" stroke-width="4" stroke-linecap="round"/><path d="M40 97 Q38 70 35 47" fill="none" stroke="#2f8f4a" stroke-width="4" stroke-linecap="round"/><path d="M50 97 Q52 70 55 45" fill="none" stroke="#2f8f4a" stroke-width="4" stroke-linecap="round"/><path d="M60 97 Q58 70 55 52" fill="none" stroke="#2f8f4a" stroke-width="4" stroke-linecap="round"/><path d="M70 97 Q72 70 75 50" fill="none" stroke="#2f8f4a" stroke-width="4" stroke-linecap="round"/><path d="M80 97 Q78 70 75 48" fill="none" stroke="#2f8f4a" stroke-width="4" stroke-linecap="round"/><path d="M90 97 Q92 70 95 46" fill="none" stroke="#2f8f4a" stroke-width="4" stroke-linecap="round"/><path d="M100 97 Q98 70 95 44" fill="none" stroke="#2f8f4a" stroke-width="4" stroke-linecap="round"/><path d="M110 97 Q112 70 115 51" fill="none" stroke="#2f8f4a" stroke-width="4" stroke-linecap="round"/><path d="M120 97 Q118 70 115 49" fill="none" stroke="#2f8f4a" stroke-width="4" stroke-linecap="round"/><path d="M130 97 Q132 70 135 47" fill="none" stroke="#2f8f4a" stroke-width="4" stroke-linecap="round"/><path d="M140 97 Q138 70 135 45" fill="none" stroke="#2f8f4a" stroke-width="4" stroke-linecap="round"/><path d="M150 97 Q152 70 155 52" fill="none" stroke="#2f8f4a" stroke-width="4" stroke-linecap="round"/><path d="M160 97 Q158 70 155 50" fill="none" stroke="#2f8f4a" stroke-width="4" stroke-linecap="round"/><path d="M170 97 Q172 70 175 48" fill="none" stroke="#2f8f4a" stroke-width="4" stroke-linecap="round"/><path d="M180 97 Q178 70 175 46" fill="none" stroke="#2f8f4a" stroke-width="4" stroke-linecap="round"/><path d="M190 97 Q192 70 195 44" fill="none" stroke="#2f8f4a" stroke-width="4" stroke-linecap="round"/><path d="M200 97 Q198 70 195 51" fill="none" stroke="#2f8f4a" stroke-width="4" stroke-linecap="round"/><path d="M210 97 Q212 70 215 49" fill="none" stroke="#2f8f4a" stroke-width="4" stroke-linecap="round"/><path d="M220 97 Q218 70 215 47" fill="none" stroke="#2f8f4a" stroke-width="4" stroke-linecap="round"/><path d="M230 97 Q232 70 235 45" fill="none" stroke="#2f8f4a" stroke-width="4" stroke-linecap="round"/><path d="M240 97 Q238 70 235 52" fill="none" stroke="#2f8f4a" stroke-width="4" stroke-linecap="round"/><path d="M250 97 Q252 70 255 50" fill="none" stroke="#2f8f4a" stroke-width="4" stroke-linecap="round"/><path d="M260 97 Q258 70 255 48" fill="none" stroke="#2f8f4a" stroke-width="4" stroke-linecap="round"/><path d="M270 97 Q272 70 275 46" fill="none" stroke="#2f8f4a" stroke-width="4" stroke-linecap="round"/><path d="M280 97 Q278 70 275 44" fill="none" stroke="#2f8f4a" stroke-width="4" stroke-linecap="round"/><path d="M290 97 Q292 70 295 51" fill="none" stroke="#2f8f4a" stroke-width="4" stroke-linecap="round"/></svg><p class="gw-p">The blades are full of water and stand back up.</p></div>
+        <div class="dcard" style="border-color:#dc2626;border-width:1.5px;"><div class="dtitle" style="color:#0b6138;">Stressed: footprints stay</div><svg viewBox="0 0 300 120" role="img" aria-label="Blades staying flat where a foot stepped" style="width:100%;max-width:340px;display:block;margin:0 auto;"><rect x="0" y="96" width="300" height="24" fill="#d6c3a3"/><path d="M10 97 Q12 70 15 44" fill="none" stroke="#6f8f98" stroke-width="4" stroke-linecap="round"/><path d="M20 97 Q18 70 15 51" fill="none" stroke="#6f8f98" stroke-width="4" stroke-linecap="round"/><path d="M30 97 Q32 70 35 49" fill="none" stroke="#6f8f98" stroke-width="4" stroke-linecap="round"/><path d="M40 97 Q38 70 35 47" fill="none" stroke="#6f8f98" stroke-width="4" stroke-linecap="round"/><path d="M50 97 Q52 70 55 45" fill="none" stroke="#6f8f98" stroke-width="4" stroke-linecap="round"/><path d="M60 97 Q58 70 55 52" fill="none" stroke="#6f8f98" stroke-width="4" stroke-linecap="round"/><path d="M70 97 Q72 70 75 50" fill="none" stroke="#6f8f98" stroke-width="4" stroke-linecap="round"/><path d="M80 97 Q78 70 75 48" fill="none" stroke="#6f8f98" stroke-width="4" stroke-linecap="round"/><path d="M90 97 Q92 70 95 46" fill="none" stroke="#6f8f98" stroke-width="4" stroke-linecap="round"/><path d="M100 97 Q106 88 122 90" fill="none" stroke="#6f8f98" stroke-width="4" stroke-linecap="round"/><path d="M110 97 Q116 88 132 90" fill="none" stroke="#6f8f98" stroke-width="4" stroke-linecap="round"/><path d="M120 97 Q126 88 142 90" fill="none" stroke="#6f8f98" stroke-width="4" stroke-linecap="round"/><path d="M130 97 Q136 88 152 90" fill="none" stroke="#6f8f98" stroke-width="4" stroke-linecap="round"/><path d="M140 97 Q146 88 162 90" fill="none" stroke="#6f8f98" stroke-width="4" stroke-linecap="round"/><path d="M150 97 Q156 88 172 90" fill="none" stroke="#6f8f98" stroke-width="4" stroke-linecap="round"/><path d="M160 97 Q166 88 182 90" fill="none" stroke="#6f8f98" stroke-width="4" stroke-linecap="round"/><path d="M170 97 Q176 88 192 90" fill="none" stroke="#6f8f98" stroke-width="4" stroke-linecap="round"/><path d="M180 97 Q186 88 202 90" fill="none" stroke="#6f8f98" stroke-width="4" stroke-linecap="round"/><path d="M190 97 Q196 88 212 90" fill="none" stroke="#6f8f98" stroke-width="4" stroke-linecap="round"/><path d="M200 97 Q206 88 222 90" fill="none" stroke="#6f8f98" stroke-width="4" stroke-linecap="round"/><path d="M210 97 Q212 70 215 49" fill="none" stroke="#6f8f98" stroke-width="4" stroke-linecap="round"/><path d="M220 97 Q218 70 215 47" fill="none" stroke="#6f8f98" stroke-width="4" stroke-linecap="round"/><path d="M230 97 Q232 70 235 45" fill="none" stroke="#6f8f98" stroke-width="4" stroke-linecap="round"/><path d="M240 97 Q238 70 235 52" fill="none" stroke="#6f8f98" stroke-width="4" stroke-linecap="round"/><path d="M250 97 Q252 70 255 50" fill="none" stroke="#6f8f98" stroke-width="4" stroke-linecap="round"/><path d="M260 97 Q258 70 255 48" fill="none" stroke="#6f8f98" stroke-width="4" stroke-linecap="round"/><path d="M270 97 Q272 70 275 46" fill="none" stroke="#6f8f98" stroke-width="4" stroke-linecap="round"/><path d="M280 97 Q278 70 275 44" fill="none" stroke="#6f8f98" stroke-width="4" stroke-linecap="round"/><path d="M290 97 Q292 70 295 51" fill="none" stroke="#6f8f98" stroke-width="4" stroke-linecap="round"/><path d="M104 74 h94" stroke="#b91c1c" stroke-width="2.5"/><path d="M104 68 v12 M198 68 v12" stroke="#b91c1c" stroke-width="2.5"/><text x="151" y="64" text-anchor="middle" font-size="14" font-weight="700" fill="#b91c1c">Print stays</text></svg><p class="gw-p">The blades are short on water. The lawn may look dull or blue-gray. Keep equipment off it.</p></div>
+        </div>
+      <h3 style="margin-top:18px;">What it looks like</h3>
+      <p class="sub">Tap a photo for what to notice. These lawns were photographed in dry spells, so they show heat and drought together.</p>
+      <div class="card-grid" id="lg-hpics"></div>
+      <div class="yl"><h3>Heat, drought, or disease?</h3><p>Check the soil first. It is the fastest way to tell heat from drought. More than one can be going on.</p><div class="ylw"><table><thead><tr><th>Check</th><th>Mostly heat</th><th>Mostly drought</th><th>Maybe disease</th></tr></thead><tbody><tr><td><strong>Soil a few inches down</strong></td><td>Moist</td><td>Dry and hard</td><td>Often moist, but not always</td></tr><tr><td><strong>Color</strong></td><td>Yellowing</td><td>Dark or blue-gray first, then straw</td><td>Tan or brown. Look for spots on the blades</td></tr><tr><td><strong>Thickness</strong></td><td>Gets thinner and thinner</td><td>Blades fold and wilt, then turn crisp</td><td>Thins or dies in patches</td></tr><tr><td><strong>Pattern</strong></td><td>No clear shape</td><td>Follows thin soil, slopes, pavement, and trees</td><td>Circles, rings, or patches</td></tr><tr><td><strong>After watering</strong></td><td>Keeps getting worse</td><td>Perks up if it was only wilted</td><td>Often gets worse if it stays wet</td></tr></tbody></table></div></div>
+      <div class="wbox"><strong>Moist soil and still declining? Do not tell the customer to water more.</strong> Suspect heat or disease. Soggy soil starves roots of air and holds heat longer.</div>
+      <h3 style="margin-top:18px;">Where it shows up first</h3>
+      <div class="card">
+<div class="ditem"><strong>Along pavement.</strong> Next to driveways, sidewalks, and buildings.</div>
+<div class="ditem"><strong>High and sunny ground.</strong> Tops of slopes and south-facing slopes.</div>
+<div class="ditem"><strong>Poor soil.</strong> Shallow or packed soil, where roots cannot go deep.</div>
+<div class="ditem"><strong>Under big trees.</strong> Tree roots pull water away from the grass.</div>
+      </div>
+      <h3 style="margin-top:18px;">At your stop</h3>
+      <div class="card">
+        <ul class="steps">
+          <li>Do the footprint test before you unload anything.</li>
+          <li>If prints stay, keep ride-on equipment off the lawn. Ask the office before you go on.</li>
+          <li>Push a screwdriver or probe into the soil. Note if it is moist or dry.</li>
+          <li>Look at the shape of the damage, then look closely at a few blades for spots.</li>
+          <li>Take a photo and write down what you found.</li>
+        </ul>
+      </div>
+      <div class="yl"><h3>What to tell the customer</h3><p>"Your lawn is showing heat stress. That is common for cool-season grass in our summers. Keep the mower high, stay off it in the heat of the day, and do not mow it while it is wilted. If the soil is dry, water deeply in the early morning. We will check it again when it cools off."</p></div>
+      <div class="ibox">Do not promise that it will all come back. See <strong>Dormant or dead?</strong> to check the crowns, and <strong>What to do</strong> for watering and reseeding.</div>
+      <div class="credit-notice" style="margin-top:14px;">Sources: Purdue Turf (<a href="https://turf.purdue.edu/summer-stress-4/" target="_blank" rel="noopener">Summer Stress</a>, <a href="https://turf.purdue.edu/brown-tracks-in-lawn-2/" target="_blank" rel="noopener">Brown Tracks in Lawn</a>), <a href="https://www.k-state.edu/news/turf/articles/2026/07/summer-turf-wars-battling-drought-heat-and-seasonal-pests-part-one-dought-and-heat-stress.html" target="_blank" rel="noopener">K-State Turf, July 2026</a>, NC State TurfFiles, University of Georgia B1258. The K-State page has a good photo of heat stress in a fescue and bluegrass lawn with moist soil. Links need internet.</div>
     </div>
     <div id="lg-summer" class="inner-section">
       <div class="dgrid2">
@@ -673,7 +746,7 @@ html{scroll-padding-bottom:calc(var(--navh) + 16px + env(safe-area-inset-bottom)
       </div>
       <h3 style="margin-top:16px;">What each grass does in summer</h3>
       <p class="sub">Ratings from Purdue Turf. Soil, shade, traffic, mowing height, and lawn age all change the result.</p>
-      <div class="card rt-wrap"><table class="rt"><thead><tr><th>Grass</th><th>Drought rating (Purdue)</th><th>What it usually does</th><th>Will it come back?</th></tr></thead><tbody><tr><td><strong>Turf-type tall fescue</strong></td><td><span class="badge bg">Very good</span></td><td>Stays green longest. Browns in a long drought.</td><td>Usually, but it cannot fill in dead spots well</td></tr><tr><td><strong>Kentucky bluegrass</strong></td><td><span class="badge bg">Good to very good</span></td><td>Goes brown and dormant early</td><td>Usually. It regrows from rhizomes</td></tr><tr><td><strong>Fine fescue</strong></td><td><span class="badge bg">Good</span></td><td>Dormant in part shade. Can die in full sun</td><td>Shade: usually. Full sun: maybe not</td></tr><tr><td><strong>Rough bluegrass</strong></td><td><span class="badge br">Poor</span></td><td>Turns reddish, then brown. Looks dead</td><td>Often returns when it cools off</td></tr><tr><td><strong>Perennial ryegrass</strong></td><td><span class="badge br">Poor to good</span></td><td>Thins out and dies in patches</td><td>Often not. Plan to reseed</td></tr><tr><td><strong>Creeping bentgrass</strong></td><td><span class="badge bgy">Not in this table</span></td><td>Wilts fast and gets disease. K-State calls its drought resistance poor</td><td>Patchy. Surviving runners can regrow</td></tr><tr><td><strong>Annual bluegrass</strong></td><td><span class="badge br">Poor</span></td><td>Usually dies in the heat</td><td>The plant is gone. New seed sprouts in fall</td></tr></tbody></table></div>
+      <div class="card rt-wrap"><table class="rt"><thead><tr><th>Grass</th><th>Drought rating (Purdue)</th><th>What it usually does</th><th>Will it come back?</th></tr></thead><tbody><tr><td><strong>Turf-type tall fescue</strong></td><td><span class="badge bg">Very good</span></td><td>Stays green longest. Browns in a long drought.</td><td>Usually, but it cannot fill in dead spots well</td></tr><tr><td><strong>Kentucky bluegrass</strong></td><td><span class="badge bg">Good to very good</span></td><td>Goes brown and dormant early</td><td>Usually. It regrows from rhizomes</td></tr><tr><td><strong>Fine fescue</strong></td><td><span class="badge bg">Good</span></td><td>Dormant in part shade. Can die in full sun</td><td>Shade: usually. Full sun: maybe not</td></tr><tr><td><strong>Rough bluegrass</strong></td><td><span class="badge br">Poor</span></td><td>Turns reddish, then brown. Looks dead</td><td>Often returns when it cools off</td></tr><tr><td><strong>Perennial ryegrass</strong></td><td><span class="badge br">Poor to good</span></td><td>Thins out and dies in patches</td><td>Often not. Plan to reseed</td></tr><tr><td><strong>Creeping bentgrass</strong></td><td><span class="badge bgy">Not in this table</span></td><td>Wilts fast and gets disease. K-State calls its drought resistance poor</td><td>Patchy. Surviving runners can regrow</td></tr><tr><td><strong>Annual bluegrass</strong></td><td><span class="badge br">Poor</span></td><td>Usually dies in the heat</td><td>The plant is gone. New seed sprouts in fall</td></tr><tr><td><strong>Bermudagrass</strong></td><td><span class="badge bg">Excellent</span></td><td>Thrives. This is its best season</td><td>Yes. Winter is the bigger risk</td></tr><tr><td><strong>Zoysiagrass</strong></td><td><span class="badge bg">Excellent</span></td><td>Stays green. May brown in a dry spell</td><td>Yes, soon after rain</td></tr></tbody></table></div>
       <h3>What it looks like</h3>
       <p class="sub">Tap a photo for what to notice.</p>
       <div class="card-grid" id="lg-look"></div>
@@ -723,7 +796,7 @@ html{scroll-padding-bottom:calc(var(--navh) + 16px + env(safe-area-inset-bottom)
         <div class="dcard" style="border-color:#22a050;border-width:1.5px;"><div class="dtitle" style="color:#0b6138;">Early September to mid-October: best results</div><p class="gw-p">The soil is warm, so seed comes up fast and has time to root before winter.</p></div>
         <div class="dcard"><div class="dtitle" style="color:#0b6138;">Late October to late November: slower and thinner</div><p class="gw-p">Some seed sprouts and some waits. Young tall fescue and ryegrass can die in a hard winter. Tell the customer to judge it in spring, not at Thanksgiving.</p></div>
         <div class="dcard"><div class="dtitle" style="color:#0b6138;">December: dormant seeding</div><p class="gw-p">The soil is too cold for seed to sprout, so it sits until spring. Freezing and thawing help work it into the soil. The customer will see no new grass this year.</p></div>
-        <div class="dcard"><div class="dtitle" style="color:#0b6138;">Before any seeding</div><p class="gw-p">Check for a recent pre-emergent or weed spray. Be careful on slopes, where seed can wash away. Seed has to touch soil, not sit on leaves or thatch.</p></div>
+        <div class="dcard"><div class="dtitle" style="color:#0b6138;">Before any seeding</div><p class="gw-p">Check for a recent pre-emergent or weed spray. Be careful on slopes, where seed can wash away. Seed has to touch soil, not sit on leaves or thatch. <strong>Never overseed zoysia with tall fescue.</strong></p></div>
         </div>
       <div class="wbox"><strong>Seeded in late fall or December? Flag it before spring pre-emergent.</strong> That seed sprouts in spring, and a pre-emergent put down in March or early April can stop it. Tell the office so the lawn is skipped or gets a product labeled for new seedlings.</div>
       <div class="ibox">A warm spell in January can sprout dormant seed too early, and the next freeze can kill it. Purdue says this risk is higher in southern Indiana. Do not promise a full stand from one dormant seeding.</div>
@@ -794,6 +867,9 @@ html{scroll-padding-bottom:calc(var(--navh) + 16px + env(safe-area-inset-bottom)
           <div class="ditem">Damage tracks mowing patterns (armyworm)</div>
         </div>
       </div>
+      <h3>What the damage looks like</h3>
+      <p class="sub">Tap a picture for what to check. Four are drawings. Each drawing links to a real photo you can open online.</p>
+      <div class="card-grid" id="pest-dpics" style="margin-bottom:16px;"></div>
       <div class="card" style="margin-bottom:12px;">
         <h3>Grub threshold test</h3>
         <div class="ditem">Cut 1 sq ft section of turf, fold back, count grubs in top 2-3 inches of soil</div>
@@ -1190,6 +1266,27 @@ var MO = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec
 // Every photo was checked by eye. A species with no entry here shows a "Photo needed" tile.
 // To add one: key: {url:"...", credit:"...", page:"", note:""}
 var IMGS = {
+  d_abw: {"credit": "open a real one, Figure 1b, NC State Extension (needs internet)", "page": "https://content.ces.ncsu.edu/arthropod-pests-of-north-carolina-turf-a-guide", "note": "Drawing, not a photo", "draw": 1, "url": "img/56642895b1.jpg"},
+  d_army: {"credit": "open a real one from West Lafayette, Purdue Turf (needs internet)", "page": "https://turf.purdue.edu/fall-armyworms-what-next/", "note": "Drawing, not a photo", "draw": 1, "url": "img/8dc8532c4f.jpg"},
+  d_bill: {"credit": "open a real one by David Shetlar, Ohio State, Bugwood.org (needs internet)", "page": "https://www.ipmimages.org/browse/image/5492456", "note": "Drawing, not a photo", "draw": 1, "url": "img/9249961bdc.jpg"},
+  d_grub: {"credit": "open a real one by M.G. Klein, USDA ARS, Bugwood.org (needs internet)", "page": "https://www.ipmimages.org/browse/image/0177033", "note": "Drawing, not a photo", "draw": 1, "url": "img/fe0e73250c.jpg"},
+  d_cut: {"credit": "Whitney Cranshaw, Colorado State University, Bugwood.org, CC BY 3.0 US", "page": "https://www.ipmimages.org/browse/image/5369895", "note": "An army cutworm beside an onion seedling it damaged, not turf (cropped)", "url": "img/4df427a5a5.jpg"},
+  d_web: {"credit": "Whitney Cranshaw, Colorado State University, Bugwood.org, CC BY 3.0 US", "page": "https://www.ipmimages.org/browse/image/5560010", "note": "A close relative of sod webworm at the base of Kentucky bluegrass (cropped)", "url": "img/9c9b81968a.jpg"},
+  d_chinch: {"credit": "Jim Baker, North Carolina State University, Bugwood.org, CC BY 3.0 US", "page": "https://www.ipmimages.org/browse/image/1543405", "note": "Checking patchy, browned turf for chinch bugs (cropped)", "url": "img/a8b74da280.jpg"},
+  d_spit: {"credit": "Clemson University - USDA Cooperative Extension Slide Series, Bugwood.org, CC BY 3.0 US", "page": "https://www.ipmimages.org/browse/image/1435158", "note": "A spittle mass in dead-looking grass (cropped)", "url": "img/620b5b35f1.jpg"},
+  d_mole: {"credit": "University of Georgia, Bugwood.org, CC BY 3.0 US", "page": "https://www.ipmimages.org/browse/image/2722039", "note": "Turf torn up by mole crickets (cropped)", "url": "img/68d17e5ef4.jpg"},
+  dollarweed: {"credit": "Krzysztof Ziarnek, Kenraiz, CC BY-SA 4.0, via Wikimedia Commons", "page": "https://commons.wikimedia.org/wiki/File:Hydrocotyle_umbellata_kz04.jpg", "note": "Dollarweed in flower, growing through grass in Guadeloupe (cropped)", "url": "img/3c42a2184a.jpg"},
+  h_tree: {"credit": "Famartin, CC BY-SA 4.0, via Wikimedia Commons", "page": "https://commons.wikimedia.org/wiki/File:2017-10-06_15_14_04_Grove_of_Pin_Oaks_causing_portions_of_a_large_lawn_to_brown_due_to_water_stress_during_an_extended_dry_spell_along_U.S._Route_1_%28Brunswick_Pike%29_in_front_of_the_Quaker_Bridge_Mall_in_Lawrence_Township,_Mercer_County,_New_Jersey.jpg", "note": "Lawn browned under pin oaks in a long dry spell, October 6, New Jersey (cropped)", "url": "img/32debe3959.jpg"},
+  h_thin: {"credit": "Famartin, CC BY-SA 4.0, via Wikimedia Commons", "page": "https://commons.wikimedia.org/wiki/File:2023-06-10_12_12_40_Exposed_shale_bedrock_surrounded_by_brown_grass_during_a_dry_spell_along_Seven_Oaks_Lane_in_the_Mountainview_section_of_Ewing_Township,_Mercer_County,_New_Jersey.jpg", "note": "Brown grass around exposed rock in a dry spell, June 10, New Jersey (cropped)", "url": "img/9bc9fd420d.jpg"},
+  h_brown: {"credit": "Famartin, CC BY-SA 4.0, via Wikimedia Commons", "page": "https://commons.wikimedia.org/wiki/File:2023-06-10_13_08_57_A_brown_lawn_during_a_dry_spell_along_Barbara_Lane_in_the_Mountainview_section_of_Ewing_Township,_Mercer_County,_New_Jersey.jpg", "note": "A brown lawn in a dry spell, June 10, New Jersey (cropped)", "url": "img/a4a02eddc7.jpg"},
+  h_track: {"credit": "Famartin, CC BY-SA 4.0, via Wikimedia Commons", "page": "https://commons.wikimedia.org/wiki/File:2023-06-10_12_51_51_A_browning_lawn_during_a_dry_spell_within_Ann_M._Banchoff_Park_in_the_Mountainview_section_of_Ewing_Township,_Mercer_County,_New_Jersey.jpg", "note": "Pale wheel tracks in a browning lawn, June 10, New Jersey (cropped)", "url": "img/eda20afd99.jpg"},
+  h_fade: {"credit": "Famartin, CC BY-SA 4.0, via Wikimedia Commons", "page": "https://commons.wikimedia.org/wiki/File:2024-06-01_15_30_24_Browning_lawn_during_a_dry_spell_along_Burlington_County_Route_630_%28Woodlane_Road%29_in_Westampton_Township,_Burlington_County,_New_Jersey.jpg", "note": "A lawn starting to brown in a dry spell, June 1, New Jersey (cropped)", "url": "img/e75878c041.jpg"},
+  l_zseed: {"credit": "Keisotyo, CC BY 4.0, via Wikimedia Commons", "page": "https://commons.wikimedia.org/wiki/File:Zoysia_japonica_siba03.jpg", "note": "Zoysia seedheads (cropped)", "url": "img/3d7edf8dd4.jpg"},
+  l_bseed: {"credit": "Steve Dewey, Utah State University, Bugwood.org, CC BY 3.0 US", "page": "https://www.ipmimages.org/browse/image/1459055", "note": "Bermudagrass seedhead (cropped)", "url": "img/72e8bccaf9.jpg"},
+  l_zstol: {"credit": "WATANABE Hitoshi, CC BY 4.0, via iNaturalist", "page": "https://www.inaturalist.org/observations/250912409", "note": "Zoysia runners creeping over pavement (cropped)", "url": "img/132d8576c6.jpg"},
+  l_bstol: {"credit": "Steve Dewey, Utah State University, Bugwood.org, CC BY 3.0 US", "page": "https://www.ipmimages.org/browse/image/1459940", "note": "A bermudagrass runner with side shoots (cropped)", "url": "img/9902d6c6c6.jpg"},
+  l_zoy: {"credit": "Krzysztof Ziarnek, Kenraiz, CC BY-SA 4.0, via Wikimedia Commons", "page": "https://commons.wikimedia.org/wiki/File:Zoysia_japonica_%27Compadre%27_kz1.jpg", "note": "Compadre zoysia at the Missouri Botanical Garden, St. Louis (cropped)", "url": "img/263779ab26.jpg"},
+  l_berm: {"credit": "Iceychainedboi, CC BY-SA 4.0, via Wikimedia Commons", "page": "https://commons.wikimedia.org/wiki/File:Common_bermuda_grass_after_summer_drought.jpg", "note": "Mowed common bermudagrass with a thin edge after drought (cropped)", "url": "img/d197f81321.jpg"},
   l_brown: {"credit": "Famartin, CC BY-SA 4.0, via Wikimedia Commons", "page": "https://commons.wikimedia.org/wiki/File:2022-07-26_10_33_24_Brown,_dry_lawn_after_an_extended_period_of_hot_and_dry_weather_along_Seven_Oaks_Lane_in_the_Mountainview_section_of_Ewing_Township,_Mercer_County,_New_Jersey.jpg", "note": "Late July after hot, dry weather, New Jersey (cropped)", "url": "img/2a05a6e781.jpg"},
   l_patchy: {"credit": "Famartin, CC BY-SA 4.0, via Wikimedia Commons", "page": "https://commons.wikimedia.org/wiki/File:2022-07-26_11_50_47_Brown,_dry_lawn_after_an_extended_period_of_hot_and_dry_weather_along_Aquetong_Lane_in_the_Mountainview_section_of_Ewing_Township,_Mercer_County,_New_Jersey.jpg", "note": "Late July after hot, dry weather, New Jersey (cropped)", "url": "img/36a3ffb87b.jpg"},
   l_water: {"credit": "Famartin, CC BY-SA 4.0, via Wikimedia Commons", "page": "https://commons.wikimedia.org/wiki/File:2019-09-28_13_46_34_A_sidewalk_along_Elevation_Lane_proceeding_away_from_irrigated_grass_into_unirrigated_grass_during_a_drought_in_the_Franklin_Farm_section_of_Oak_Hill,_Fairfax_County,_Virginia.jpg", "note": "Watered grass in front, unwatered grass behind, same drought, Virginia (cropped)", "url": "img/a25141c399.jpg"},
@@ -1313,12 +1410,13 @@ var bwWeeds = [
   {"n": "Western salsify (goatsbeard)", "lat": "Tragopogon dubius", "type": "biennial", "hard": false, "season": "Spring-Summer", "imgKey": "salsify", "id": "Looks like a clump of grass at first, but the leaves leak milky sap. Pale yellow flower with long green bracts that stick out past the petals. Seedhead is like a giant dandelion puff.", "ctrl": "Dig single plants with the taproot, or spot treat with a three-way herbicide in the first-year rosette stage. Do not let it set seed. Little lawn research exists, so set modest expectations.", "tip": "More common along roadsides and lot edges than in mowed turf. If you see it in a lawn, look for the seed source next door. Snap a leaf before you call it a grass."},
   {"n": "Wild lettuce (prickly lettuce)", "lat": "Lactuca serriola", "type": "annual", "hard": false, "season": "Spring-Summer", "imgKey": "wildlettuce", "id": "Row of stiff spines along the underside of the midrib. Leaves clasp the stem and often turn on edge. Milky sap. Tall stem with many small, pale yellow flowers. It can also live as a biennial.", "ctrl": "Three-way herbicide at the rosette stage, in fall or early spring. Regular mowing at the proper height keeps it from seeding.", "tip": "Flip the leaf over: spines on the midrib mean prickly lettuce, and no spines mean sow thistle. Rarely lasts in a dense, regularly mowed lawn, so finding it points to thin turf or missed mowing."},
   {"n": "Cressleaf groundsel (butterweed)", "lat": "Packera glabella", "type": "annual", "hard": false, "season": "Early spring", "imgKey": "groundsel", "id": "Winter annual. Fall rosette of deeply cut leaves with round lobes. In spring, a hollow, ribbed stem, often purplish, rises up to 3 feet with clusters of yellow daisy-like flowers. No milky sap.", "ctrl": "Treat the rosette in fall, or in early spring before the stem rises. Purdue notes that it is very hard to control once it bolts. Mow or pull plants that are already flowering before they seed.", "tip": "SAFETY: toxic to horses and cattle, and it can cause liver damage. Tell customers with animals, and never let clippings go into hay or pasture. It likes moist, low spots."},
-  {"n": "Purple deadnettle", "lat": "Lamium purpureum", "type": "annual", "hard": false, "season": "Early spring/Fall", "imgKey": "deadnettle", "id": "Square stem. Upper leaves are triangular, reddish-purple, and droop down in a stack. Leaves have short stalks. Small pink-purple flowers in early spring. Winter annual.", "ctrl": "Fall is the ideal time, right after it germinates. Three-way herbicide in early spring is the second choice. By the time it is in full bloom, it will soon die on its own.", "tip": "Often mixed in with henbit. Henbit has rounded, green upper leaves that wrap the stem with no stalk. Both fill thin turf, so follow up with fall overseeding."}
+  {"n": "Purple deadnettle", "lat": "Lamium purpureum", "type": "annual", "hard": false, "season": "Early spring/Fall", "imgKey": "deadnettle", "id": "Square stem. Upper leaves are triangular, reddish-purple, and droop down in a stack. Leaves have short stalks. Small pink-purple flowers in early spring. Winter annual.", "ctrl": "Fall is the ideal time, right after it germinates. Three-way herbicide in early spring is the second choice. By the time it is in full bloom, it will soon die on its own.", "tip": "Often mixed in with henbit. Henbit has rounded, green upper leaves that wrap the stem with no stalk. Both fill thin turf, so follow up with fall overseeding."},
+  {"n": "Dollarweed (pennywort)", "lat": "Hydrocotyle umbellata", "type": "perennial", "hard": true, "season": "Late spring-Summer", "imgKey": "dollarweed", "id": "Round, shiny, bright green leaves with scalloped edges, about 1 to 2 inches wide, like tiny lily pads. The stalk joins the center of the leaf, like an umbrella. Small white flower clusters. Spreads by seeds, rhizomes, and tubers.", "ctrl": "Fix the water first. Dollarweed means the spot stays too wet. Have the customer cut back watering and check for a leak, a low spot, or poor drainage. Mow at the proper height and thicken thin turf. Ask the office which product to use for the lawn and the season.", "tip": "Flip a leaf over. A stalk in the center means dollarweed. It is mostly a southern weed and less common here, so rule out ground ivy first. Do not promise to wipe it out. Pieces left in the soil can grow back."}
 ];
 
 var bwProds = [
   {n:'Three-way broadleaf herbicide',ai:'2,4-D + MCPP + Dicamba',targets:['Dandelion','Clover','Henbit','Purple deadnettle','Common and mouse-ear chickweed','Buttercup','Plantain','Thistle'],warns:['Avoid above 85F','Keep off ornamentals','Do not apply within 3-4 weeks of seeding']},
-  {n:'Triclopyr-based products',ai:'Triclopyr (e.g. Turflon Ester)',targets:['Wild violet','Ground ivy','Oxalis','Clover'],warns:['Check fescue label compatibility','Do not apply to warm-season turf']},
+  {n:'Triclopyr-based products',ai:'Triclopyr (e.g. Turflon Ester)',targets:['Wild violet','Ground ivy','Oxalis','Clover'],warns:['Check fescue label compatibility','Do not apply to warm-season turf (bermudagrass, zoysia)']},
   {n:'Quinclorac products',ai:'Quinclorac (e.g. Drive XLR8)',targets:['Clover','Dandelion','Speedwell','Crabgrass'],warns:['Confirm turf type and seeding interval on the label']},
   {n:'Clopyralid-containing products',ai:'Clopyralid (Lontrel) / Triclopyr + clopyralid (Confront)',targets:['Clover','Thistle','Legume weeds'],warns:['DO NOT USE ON HOME LAWNS: labeled for non-residential turf only','Compost restriction — clippings cannot go in compost','Label restrictions on use frequency']},
   {n:'Surfactants (adjuvants)',ai:'Non-ionic surfactant',targets:['Wild violet','Ground ivy','Waxy-leaf species'],warns:['Only add if label permits','Can increase turf injury risk if overused']},
@@ -1333,7 +1431,7 @@ var gwWeeds = [
   {n:'Annual bluegrass (Poa annua)',lat:'Poa annua',type:'annual',hard:true,season:'Fall-Spring',imgKey:'poaannua',id:'Light green, fine-textured clumps with boat-shaped leaf tips. Pale, whitish seedheads even at low mowing heights, mostly in spring. Often dies out in summer heat.',ctrl:'Winter annual, so the pre-emergent goes down in late August to early September, before it germinates. Post-emergent choices in tall fescue are limited. Ethofumesate is for professionals only and needs repeat applications.',tip:'The brown spots it leaves in June and July get blamed on disease or drought. A fall pre-emergent blocks overseeding, so the customer has to choose one.'},
   {n:'Dallisgrass',lat:'Paspalum dilatatum',type:'perennial',hard:true,season:'Summer',imgKey:'dallis',id:'Coarse clump that spreads outward on short, thick rhizomes. Grows much faster than the lawn. Tall seedheads with drooping spikes and dark specks.',ctrl:'Very difficult. Mesotrione and topramezone are listed for it but need repeat treatments. Spot treatment with a non-selective herbicide and reseeding is often the realistic answer.',tip:'Looks like giant crabgrass that comes back in the same spot every year. That return is the clue that it is perennial.'},
   {n:'Nimblewill',lat:'Muhlenbergia schreberi',type:'perennial',hard:true,season:'Late spring-Fall',imgKey:'nimblewill',id:'Fine, wiry, gray-green patches with short blades on thin stems. Common in shade. Greens up late in spring and turns tan at first frost.',ctrl:'Mesotrione, with repeat applications per label. Topramezone gives only partial control. Fill in with seed afterward.',tip:'Easiest to spot when it is straw-colored and the fescue around it is green, in late fall and early spring. Treat it when it is green.'},
-  {n:'Bermudagrass',lat:'Cynodon dactylon',type:'perennial',hard:true,season:'Summer',imgKey:'bermuda',id:'Spreads by flat runners above ground and scaly rhizomes below, rooting as it goes. Fine gray-green blades. Tan and dormant from first frost to late spring.',ctrl:'Rarely eliminated. Topramezone where labeled, or repeat non-selective treatments while it is actively growing, then reseed. A second application 3 to 4 weeks later improves control.',tip:'It is a desirable lawn in some yards. Confirm what the customer wants before treating it as a weed.'},
+  {n:'Bermudagrass',lat:'Cynodon dactylon',type:'perennial',hard:true,season:'Summer',imgKey:'bermuda',id:'Spreads by flat runners above ground and scaly rhizomes below, rooting as it goes. Fine gray-green blades. Tan and dormant from first frost to late spring.',ctrl:'Rarely eliminated. Topramezone where labeled, or repeat non-selective treatments while it is actively growing, then reseed. A second application 3 to 4 weeks later improves control.',tip:'It is a desirable lawn in some yards. Confirm what the customer wants before treating it as a weed. To tell it from zoysia, see the Lawn Grasses module.'},
   {n:'Quackgrass',lat:'Elymus repens',type:'perennial',hard:true,season:'Spring/Fall',imgKey:'quack',id:'Two small claw-like auricles wrap around the stem where the blade starts. Spreads by long white underground rhizomes. Blue-green, coarse patches.',ctrl:'Repeat non-selective treatment of the patch and a border around it, then reseed in August. Pulling leaves rhizome pieces that regrow.',tip:'Feel for the clasping auricles. That one feature separates it from most other lawn grasses.'},
   {n:'Orchardgrass',lat:'Dactylis glomerata',type:'perennial',hard:true,season:'Spring/Fall',imgKey:'orchard',id:'Wide, light blue-green blades in an upright clump. Stem base is strongly flattened. No runners. Grows faster than the lawn after mowing.',ctrl:'No selective option in tall fescue. Dig out single clumps 3 to 4 inches deep, or spot-treat with a non-selective herbicide in early August and reseed.',tip:'Usually arrives as a contaminant in cheap seed. A good moment to explain why seed quality matters.'},
   {n:'Johnsongrass',lat:'Sorghum halepense',type:'perennial',hard:true,season:'Summer',imgKey:'johnsongrass',id:'Looks like young corn. Wide, coarse blades up to about an inch across, with a bold white midrib down the center. Grows much faster than the lawn. Thick underground rhizomes. Tall, often purplish, open seedhead where it is not mowed.',ctrl:'Keep mowing at normal lawn height. It does not survive steady mowing. Dig out small clumps with every piece of rhizome. For the rest, spot-treat with a non-selective herbicide and reseed. There is no simple selective choice for tall fescue lawns.',tip:'More common on roadsides, fence lines, and new or unmowed areas than in a mature lawn. A piece of rhizome left behind can grow a new plant. Some johnsongrass resists glyphosate, so report any that survives a treatment.'}
@@ -1342,8 +1440,8 @@ var gwWeeds = [
 var gwProds = [
   {n:'Spring and fall pre-emergents',ai:'Dithiopyr (Dimension) / Pendimethalin (Pendulum) / Prodiamine (Barricade)',targets:['Crabgrass','Goosegrass','Foxtail','Annual bluegrass (fall)'],warns:['Blocks grass seed: check seeding plans first','Must be watered in','Does little once weeds are up (dithiopyr catches some small crabgrass)']},
   {n:'Quinclorac',ai:'Quinclorac (e.g. Drive XLR8)',targets:['Crabgrass','Foxtail','Barnyardgrass'],warns:['Poor on goosegrass','Check the label for adjuvant and seeding interval']},
-  {n:'Mesotrione',ai:'Mesotrione (e.g. Tenacity)',targets:['Crabgrass','Nimblewill'],warns:['Poor on foxtail','Treated weeds turn white: warn the customer']},
-  {n:'Topramezone / Fenoxaprop',ai:'Topramezone (Pylex) / Fenoxaprop (Acclaim Extra)',targets:['Goosegrass','Crabgrass','Foxtail'],warns:['Confirm the site and turf type on the label','Topramezone whitens treated weeds']},
+  {n:'Mesotrione',ai:'Mesotrione (e.g. Tenacity)',targets:['Crabgrass','Nimblewill'],warns:['Not for bermudagrass or zoysia lawns','Poor on foxtail','Treated weeds turn white: warn the customer']},
+  {n:'Topramezone / Fenoxaprop',ai:'Topramezone (Pylex) / Fenoxaprop (Acclaim Extra)',targets:['Goosegrass','Crabgrass','Foxtail'],warns:['Confirm the site and turf type on the label','Topramezone whitens treated weeds','Can injure bermudagrass and zoysia lawns: check the label']},
   {n:'Non-selective spot treatment',ai:'Glyphosate / Glufosinate',targets:['Dallisgrass','Bermudagrass','Quackgrass','Orchardgrass','Johnsongrass'],warns:['Kills the lawn grass too','Office and customer approval first','Reseed the spot afterward']}
 ];
 
@@ -1532,6 +1630,7 @@ var sgProds = [
    "Yellow nutsedge"
   ],
   "warns": [
+   "Not for bermudagrass or zoysia lawns",
    "Yellow nutsedge only. Poor on the others",
    "Needs two applications 14 days apart",
    "Turns treated weeds white: warn the customer"
@@ -1822,7 +1921,9 @@ var lgItems = [
   "summer": "Usually dies in the heat and leaves bare spots. New plants sprout from seed in fall. A few perennial types can live through summer.",
   "watch": "It gets blamed on drought or disease.",
   "tip": "A weed, not a lawn grass. See the Grassy Weeds module for control."
- }
+ },
+ {"n": "Bermudagrass", "lat": "Cynodon dactylon", "type": "warm", "imgKey": "l_berm", "id": "Fine, soft blades with a sharp tip and no clear mid-vein. Fast runners above and below ground, with shoots leaning at about 45 degrees. Seedhead has 3 to 5 thin fingers.", "summer": "Thrives in heat, drought, and full sun. Thins out in shade. Turns tan from about late October to April or May.", "watch": "Spring dead spot and winterkill.", "tip": "The most aggressive one. It creeps into beds and fescue lawns. See the Grassy Weeds module when it is a weed."},
+ {"n": "Zoysiagrass", "lat": "Zoysia japonica and relatives", "type": "warm", "imgKey": "l_zoy", "id": "Stiff, upright blades that push back when you drag your hand over them. Small hairs on top of the blade. Slow runners with shoots standing straight up. Single-spike seedhead.", "summer": "Stays dense and green in the heat. It can brown in a dry spell and green up again after rain. Turns tan by mid to late October.", "watch": "Large patch in spring and fall, heavy thatch, and chinch bugs in July and August.", "tip": "Often a tan patch with a sharp edge in a green fescue lawn in winter. Ask if the customer planted it."}
 ];
 
 var lgClues = [
@@ -1870,6 +1971,89 @@ var lgLook = [
   "type": "x",
   "imgKey": "l_brown",
   "id": "You cannot tell from a photo or from the truck. Look closely: the tufts are still standing, but there is bare soil between them. Check the crowns, and set careful expectations."
+ }
+];
+
+var lgWarm = [
+ {
+  "n": "Bermudagrass runner",
+  "lat": "Shoots lean",
+  "type": "x",
+  "imgKey": "l_bstol",
+  "id": "Slim runner with shoots angled off to the side, like branches on a feather. Leaves are short and spread out along each shoot."
+ },
+ {
+  "n": "Zoysia runner",
+  "lat": "Husks at every joint",
+  "type": "x",
+  "imgKey": "l_zstol",
+  "id": "Tan, papery husks bunched at each joint, with a tuft of stiff leaves. These runners are lying flat on pavement, so the upright angle is hard to see here. In a lawn, the shoots stand up."
+ },
+ {
+  "n": "Bermudagrass lawn",
+  "lat": "Fine and low",
+  "type": "x",
+  "imgKey": "l_berm",
+  "id": "Fine texture and a tight, low look. The thin edge shows new tufts coming up from runners."
+ },
+ {
+  "n": "Zoysia lawn",
+  "lat": "Thick and stiff",
+  "type": "x",
+  "imgKey": "l_zoy",
+  "id": "Wider, stiffer blades packed close together. It looks like a thick carpet."
+ },
+ {
+  "n": "Bermudagrass seedhead",
+  "lat": "Several fingers",
+  "type": "x",
+  "imgKey": "l_bseed",
+  "id": "Thin fingers that spread from one point. Crabgrass looks similar, so check for runners too."
+ },
+ {
+  "n": "Zoysia seedhead",
+  "lat": "One spike",
+  "type": "x",
+  "imgKey": "l_zseed",
+  "id": "One short, dark spike on each stem. No fingers."
+ }
+];
+
+var lgHeat = [
+ {
+  "n": "1. Early fade",
+  "lat": "Green mixed with straw",
+  "type": "x",
+  "imgKey": "h_fade",
+  "id": "The lawn is losing color unevenly. Green blades and straw-colored blades are mixed together. Before this stage, the lawn often looks dull or blue-gray."
+ },
+ {
+  "n": "2. Wheel tracks turn pale",
+  "lat": "Traffic on stressed grass",
+  "type": "x",
+  "imgKey": "h_track",
+  "id": "The straw-colored lines are wheel tracks. A mower or ride-on spreader crushed blades that were already short on water. Purdue says tracks usually grow out in a couple of weeks with rain or watering."
+ },
+ {
+  "n": "3. Mostly brown",
+  "lat": "Very little green left",
+  "type": "x",
+  "imgKey": "h_brown",
+  "id": "Most blades are tan. You cannot tell from here if the grass is dormant or dead. Part the blades and check the crowns. See the Dormant or dead? tab."
+ },
+ {
+  "n": "Hot spot: thin soil",
+  "lat": "Rock just under the lawn",
+  "type": "x",
+  "imgKey": "h_thin",
+  "id": "Thin soil holds little water, so this spot browns first. You will not always see the rock. Buried rubble or packed fill can do the same thing."
+ },
+ {
+  "n": "Hot spot: under trees",
+  "lat": "Tree roots take the water",
+  "type": "x",
+  "imgKey": "h_tree",
+  "id": "The grass under the oaks is brown while the open lawn is still green. The tree roots took the water. It can look like a disease, but the brown area follows the trees."
  }
 ];
 
@@ -1960,7 +2144,7 @@ var lgTiming = [
   ]
  },
  {
-  "n": "Zoysia and bermudagrass, for comparison",
+  "n": "Bermudagrass and zoysia",
   "m": [
    0,
    0,
@@ -2067,19 +2251,24 @@ var lgQuiz = [
   "ans": 3,
   "fb": "Tall fescue grows in clumps and spreads very little. Purdue says to reseed spots larger than 3 inches."
  },
- {"q": "A lawn was dormant seeded in December. What must happen before spring pre-emergent goes down?", "opts": ["Nothing, winter seed is not affected", "Apply it early, in February", "Flag it with the office, because pre-emergent can stop that seed", "Double the watering"], "ans": 2, "fb": "Dormant seed sprouts in spring, right around pre-emergent time. The office can skip that lawn or choose a product labeled for new seedlings."}
+ {"q": "A lawn was dormant seeded in December. What must happen before spring pre-emergent goes down?", "opts": ["Nothing, winter seed is not affected", "Apply it early, in February", "Flag it with the office, because pre-emergent can stop that seed", "Double the watering"], "ans": 2, "fb": "Dormant seed sprouts in spring, right around pre-emergent time. The office can skip that lawn or choose a product labeled for new seedlings."},
+ {"q": "You find a runner with shoots standing straight up from it, and the blades feel stiff. What is it?", "opts": ["Bermudagrass", "Zoysiagrass", "Creeping bentgrass", "Nimblewill"], "ans": 1, "fb": "Zoysia shoots stand up at about 90 degrees and the blades are stiff. Bermudagrass shoots lean at about 45 degrees and the blades are soft."},
+ {"q": "In January a whole lawn is tan, thick, and stiff underfoot, with no bare spots. What do you tell the customer?", "opts": ["It looks like dormant zoysia, which is normal in winter", "It died and needs sod", "It needs nitrogen now", "It has brown patch"], "ans": 0, "fb": "Zoysia turns tan in fall and greens up here from late April to mid-May. Slow spring green-up is normal for it."},
+ {"q": "A customer with a thin zoysia lawn asks you to overseed it with tall fescue this fall. What do you do?", "opts": ["Schedule it for early September", "Offer dormant seeding in December", "Use half the normal seed rate", "Explain we do not overseed zoysia with fescue, and send the request to the office"], "ans": 3, "fb": "We do not overseed zoysia with tall fescue. The two do not look alike, and they are green at different times of the year."},
+ {"q": "You walk across a fescue lawn in July and your footprints stay. The lawn looks a little blue-gray. What does that tell you?", "opts": ["It needs to be mowed shorter", "It is healthy and well watered", "It is short on water, so keep equipment off it", "It has grubs"], "ans": 2, "fb": "Footprints that stay and a blue-gray color are early signs of stress. Wheel tracks can turn brown on a lawn like this."},
+ {"q": "A fescue lawn is yellow and thinning in a hot July. The soil is moist and the customer waters often. What is the best next step?", "opts": ["Suspect heat or disease and check the blades", "Tell them to water twice as much", "Tell them it is drought", "Tell them the lawn is dead"], "ans": 0, "fb": "If the soil is moist, drought is not the cause. More water can make root problems and disease worse."}
 ];
 
 var pests = [
-  {n:'White grubs',lat:'Popillia japonica / Cotinis nitida / Cyclocephala spp.',type:'subsurface',high:true,peak:'July-September',imgKey:'whitegrub',id:'C-shaped larvae, creamy white body, brown head capsule, 3 pairs of legs near head. Found 2-4 inches deep in soil.',dmg:'Roots severed at soil surface. Turf lifts in sheets. Irregular dead patches from July onward. Animal digging is a strong secondary indicator.',ctrl:'Preventive: imidacloprid or chlorantraniliprole applied June to mid-July. Curative: trichlorfon or carbaryl, best in early to mid-August, second best to mid-September. Water in immediately.',tip:'Check multiple 1 sq ft sections before diagnosing. Grubs are patchy.'},
-  {n:'Sod webworm',lat:'Crambus spp.',type:'surface',high:true,peak:'June-August',imgKey:'sodwebworm',id:'Larvae tan to greenish with dark spots, 3/4 inch long. Adults are small buff-colored moths that fly in zigzag pattern when disturbed.',dmg:'Irregular brown patches. Grass blades chewed at soil level. Heavy bird feeding is a secondary sign.',ctrl:'Bifenthrin, carbaryl, or spinosad applied in evening. Mow and water before treatment.',tip:'Moth flush test: 10+ zigzagging moths per 1,000 sq ft means scout for larvae.'},
-  {n:'Fall armyworm',lat:'Spodoptera frugiperda',type:'surface',high:true,peak:'August-October',imgKey:'armyworm',id:'Caterpillar with distinctive inverted Y on head capsule. Green to tan to brown with stripes. Up to 1.5 inches long. Migrates from south each season.',dmg:'Large irregular areas consumed rapidly — can devastate a lawn in days. Damage tracks with mowing direction.',ctrl:'Bifenthrin, spinosad, or chlorantraniliprole. Act fast — populations explode. Evening applications preferred.',tip:'In heavy migration years monitor aggressively August-October. Respond quickly.'},
-  {n:'Chinch bug',lat:'Blissus leucopterus',type:'surface',high:false,peak:'June-August',imgKey:'chinchbug',id:'Adults 1/6 inch long, black with white wings folded flat. Nymphs red with white band. Found at soil/thatch interface in hot dry areas.',dmg:'Yellowing patches in hot dry sunny areas. Damage spreads outward. Often misread as drought stress.',ctrl:'Bifenthrin or carbaryl. Treat affected area plus 10-foot buffer. Flotation test confirms.',tip:'If turf does not recover after watering — investigate. The flotation test is the field confirmation tool.'},
-  {n:'Billbug',lat:'Sphenophorus spp.',type:'subsurface',high:false,peak:'May-June (adult), July-August (larval)',imgKey:'billbug',id:'Adults are dark brown weevils with characteristic snout, 1/2 inch. Larvae are legless creamy white C-shaped.',dmg:'Patchy thinning. Stems pull out easily with turf attached. Sawdust-like frass at stem base.',ctrl:'Imidacloprid or bifenthrin applied May-June targeting adults. Curative larval control is difficult.',tip:'Key distinction: billbug larvae have NO legs. Grubs have 3 pairs of legs. Different treatment windows.'},
-  {n:'Mole cricket',lat:'Scapteriscus spp.',type:'subsurface',high:false,peak:'March-May (adult), June-August (nymph)',imgKey:'molecricket',id:'Large (1.5 inch) brown cricket-like with enlarged forelegs for digging. Nocturnal. Visible raised tunnel tracks at soil surface.',dmg:'Tunneling disrupts root contact with soil, causing wilting and death.',ctrl:'Bifenthrin or fipronil when nymphs are small (June-July). Soap flush test confirms presence.',tip:'The soap drench is the field confirmation standard.'},
-  {n:'Cutworm',lat:'Agrotis / Peridroma spp.',type:'surface',high:false,peak:'May-June, August-September',imgKey:'cutworm',id:'Fat smooth caterpillars, gray to brown, curling into C-shape when disturbed. Nocturnal feeders. Up to 2 inches long.',dmg:'Circular dead spots 1-3 inches across. Blades cut at soil level overnight.',ctrl:'Bifenthrin or carbaryl applied in evening. Irrigate before treatment.',tip:'Damage appears sudden because feeding is nocturnal. Reassure customers — turf recovers well post-treatment.'},
-  {n:'Spittlebug',lat:'Prosapia bicincta',type:'surface',high:false,peak:'May-July',imgKey:'spittlebug',id:'Nymphs produce distinctive white frothy spittle mass on grass blades — unmistakable field ID.',dmg:'Wilting and yellowing of individual blades. Generally low-level cosmetic damage.',ctrl:'Bifenthrin if threshold reached. Often no treatment needed.',tip:'The frothy spittle is the easiest pest ID in the field. Show customers — it builds trust.'},
-  {n:'Annual bluegrass weevil',lat:'Listronotus maculicollis',type:'subsurface',high:false,peak:'April-June',imgKey:'abweevil',id:'Small brown weevil (1/8 inch). Larvae are small legless cream-colored. Primarily a problem in close-cut turf near golf facilities.',dmg:'Thinning and yellowing of Poa annua areas in spring.',ctrl:'Bifenthrin where labeled, targeting adults in spring. Do not use chlorpyrifos on home lawns: those uses were cancelled.',tip:'Flag for awareness on commercial accounts or properties near golf facilities.'}
+  {n:'White grubs',lat:'Popillia japonica / Cotinis nitida / Cyclocephala spp.',type:'subsurface',high:true,peak:'July-September',imgKey:'whitegrub',dmgKey:'d_grub',id:'C-shaped larvae, creamy white body, brown head capsule, 3 pairs of legs near head. Found 2-4 inches deep in soil.',dmg:'Roots severed at soil surface. Turf lifts in sheets. Irregular dead patches from July onward. Animal digging is a strong secondary indicator.',ctrl:'Preventive: imidacloprid or chlorantraniliprole applied June to mid-July. Curative: trichlorfon or carbaryl, best in early to mid-August, second best to mid-September. Water in immediately.',tip:'Check multiple 1 sq ft sections before diagnosing. Grubs are patchy.'},
+  {n:'Sod webworm',lat:'Crambus spp.',type:'surface',high:true,peak:'June-August',imgKey:'sodwebworm',dmgKey:'d_web',id:'Larvae tan to greenish with dark spots, 3/4 inch long. Adults are small buff-colored moths that fly in zigzag pattern when disturbed.',dmg:'Irregular brown patches. Grass blades chewed at soil level. Heavy bird feeding is a secondary sign.',ctrl:'Bifenthrin, carbaryl, or spinosad applied in evening. Mow and water before treatment.',tip:'Moth flush test: 10+ zigzagging moths per 1,000 sq ft means scout for larvae.'},
+  {n:'Fall armyworm',lat:'Spodoptera frugiperda',type:'surface',high:true,peak:'August-October',imgKey:'armyworm',dmgKey:'d_army',id:'Caterpillar with distinctive inverted Y on head capsule. Green to tan to brown with stripes. Up to 1.5 inches long. Migrates from south each season.',dmg:'Large irregular areas consumed rapidly — can devastate a lawn in days. Damage tracks with mowing direction.',ctrl:'Bifenthrin, spinosad, or chlorantraniliprole. Act fast — populations explode. Evening applications preferred.',tip:'In heavy migration years monitor aggressively August-October. Respond quickly.'},
+  {n:'Chinch bug',lat:'Blissus leucopterus',type:'surface',high:false,peak:'June-August',imgKey:'chinchbug',dmgKey:'d_chinch',id:'Adults 1/6 inch long, black with white wings folded flat. Nymphs red with white band. Found at soil/thatch interface in hot dry areas.',dmg:'Yellowing patches in hot dry sunny areas. Damage spreads outward. Often misread as drought stress.',ctrl:'Bifenthrin or carbaryl. Treat affected area plus 10-foot buffer. Flotation test confirms.',tip:'If turf does not recover after watering — investigate. The flotation test is the field confirmation tool.'},
+  {n:'Billbug',lat:'Sphenophorus spp.',type:'subsurface',high:false,peak:'May-June (adult), July-August (larval)',imgKey:'billbug',dmgKey:'d_bill',id:'Adults are dark brown weevils with characteristic snout, 1/2 inch. Larvae are legless creamy white C-shaped.',dmg:'Patchy thinning. Stems pull out easily with turf attached. Sawdust-like frass at stem base.',ctrl:'Imidacloprid or bifenthrin applied May-June targeting adults. Curative larval control is difficult.',tip:'Key distinction: billbug larvae have NO legs. Grubs have 3 pairs of legs. Different treatment windows.'},
+  {n:'Mole cricket',lat:'Scapteriscus spp.',type:'subsurface',high:false,peak:'March-May (adult), June-August (nymph)',imgKey:'molecricket',dmgKey:'d_mole',id:'Large (1.5 inch) brown cricket-like with enlarged forelegs for digging. Nocturnal. Visible raised tunnel tracks at soil surface.',dmg:'Tunneling disrupts root contact with soil, causing wilting and death.',ctrl:'Bifenthrin or fipronil when nymphs are small (June-July). Soap flush test confirms presence.',tip:'The soap drench is the field confirmation standard.'},
+  {n:'Cutworm',lat:'Agrotis / Peridroma spp.',type:'surface',high:false,peak:'May-June, August-September',imgKey:'cutworm',dmgKey:'d_cut',id:'Fat smooth caterpillars, gray to brown, curling into C-shape when disturbed. Nocturnal feeders. Up to 2 inches long.',dmg:'Circular dead spots 1-3 inches across. Blades cut at soil level overnight.',ctrl:'Bifenthrin or carbaryl applied in evening. Irrigate before treatment.',tip:'Damage appears sudden because feeding is nocturnal. Reassure customers — turf recovers well post-treatment.'},
+  {n:'Spittlebug',lat:'Prosapia bicincta',type:'surface',high:false,peak:'May-July',imgKey:'spittlebug',dmgKey:'d_spit',id:'Nymphs produce distinctive white frothy spittle mass on grass blades — unmistakable field ID.',dmg:'Wilting and yellowing of individual blades. Generally low-level cosmetic damage.',ctrl:'Bifenthrin if threshold reached. Often no treatment needed.',tip:'The frothy spittle is the easiest pest ID in the field. Show customers — it builds trust.'},
+  {n:'Annual bluegrass weevil',lat:'Listronotus maculicollis',type:'subsurface',high:false,peak:'April-June',imgKey:'abweevil',dmgKey:'d_abw',id:'Small brown weevil (1/8 inch). Larvae are small legless cream-colored. Primarily a problem in close-cut turf near golf facilities.',dmg:'Thinning and yellowing of Poa annua areas in spring.',ctrl:'Bifenthrin where labeled, targeting adults in spring. Do not use chlorpyrifos on home lawns: those uses were cancelled.',tip:'Flag for awareness on commercial accounts or properties near golf facilities.'}
 ];
 
 var pestTiming = [
@@ -2133,7 +2322,74 @@ var bwQuiz = [
   {"q": "You flip over a leaf and find a row of stiff spines along the midrib. What is it?", "opts": ["Prickly (wild) lettuce", "Sow thistle", "Dandelion", "Common catsear"], "ans": 0, "fb": "Only prickly lettuce has that row of spines under the midrib. Sow thistle has spiny leaf edges but a smooth midrib."},
   {"q": "A yellow flower looks like a dandelion, but the leaves are hairy and the wiry stem branches to carry several flowers. What is it?", "opts": ["Dandelion", "Western salsify", "Common catsear", "Buttercup"], "ans": 2, "fb": "Common catsear has hairy leaves and wiry stems that often branch. A dandelion has smooth leaves and one flower on each hollow stem."},
   {"q": "You find cressleaf groundsel along a fence line, and the customer keeps horses on the other side. What matters most?", "opts": ["Nothing, because it is harmless", "Tell the customer it is toxic to horses and keep it out of hay and pasture", "Mow it and give the clippings to the horses", "Wait until summer to mention it"], "ans": 1, "fb": "Cressleaf groundsel is toxic to horses and cattle and can damage the liver. Warn the customer, and keep plants and clippings away from the animals."},
-  {"q": "You find a low mat with small white flowers in July. The paired leaves are dark green and densely hairy. What is it, and what should the customer expect?", "opts": ["Common chickweed: it will die out in the heat", "White clover: the lawn needs nitrogen", "Mouse-ear chickweed: a perennial that may need repeat treatment", "Spurge: check for milky sap"], "ans": 2, "fb": "Hairy leaves mean mouse-ear chickweed. It usually lives as a perennial and roots along its stems, so it can need a second treatment. Common chickweed has smooth leaves and fades in summer heat."}
+  {"q": "You find a low mat with small white flowers in July. The paired leaves are dark green and densely hairy. What is it, and what should the customer expect?", "opts": ["Common chickweed: it will die out in the heat", "White clover: the lawn needs nitrogen", "Mouse-ear chickweed: a perennial that may need repeat treatment", "Spurge: check for milky sap"], "ans": 2, "fb": "Hairy leaves mean mouse-ear chickweed. It usually lives as a perennial and roots along its stems, so it can need a second treatment. Common chickweed has smooth leaves and fades in summer heat."},
+  {"q": "A wet spot in the lawn has round, scalloped leaves. The stalk joins the center of each leaf, like an umbrella. What is it?", "opts": ["Ground ivy", "White clover", "Dollarweed", "Wild violet"], "ans": 2, "fb": "A stalk in the center of a round leaf means dollarweed. It also tells you the spot is too wet. Ground ivy has a square stem, a minty smell, and a stalk that joins at a notch on the leaf edge."}
+];
+
+var pestDmg = [
+ {
+  "n": "White grubs",
+  "lat": "Turf lifts like carpet",
+  "type": "x",
+  "imgKey": "d_grub",
+  "id": "Dead patches feel spongy, and the turf pulls up with no roots holding it. Animals digging is often the first sign, and it can look worse than the grub feeding. Peel it back and count grubs."
+ },
+ {
+  "n": "Sod webworm",
+  "lat": "Chewing at the base",
+  "type": "x",
+  "imgKey": "d_web",
+  "id": "Look down at the soil line for chewed stems and light-colored crumbs. From above you will see small brown patches that grow fast in dry weather. People often mistake it for drought."
+ },
+ {
+  "n": "Fall armyworm",
+  "lat": "A moving front",
+  "type": "x",
+  "imgKey": "d_army",
+  "id": "There is a sharp line between eaten grass and green grass. The caterpillars are usually at that line, so check there. A lawn can turn brown almost overnight."
+ },
+ {
+  "n": "Chinch bug",
+  "lat": "Patchy yellow and brown",
+  "type": "x",
+  "imgKey": "d_chinch",
+  "id": "Uneven yellow and brown areas in hot, sunny spots that do not green up after watering. The person in the photo is checking a marked square. Look at the edge of the damage, where the bugs are still feeding."
+ },
+ {
+  "n": "Billbug",
+  "lat": "Stems snap off",
+  "type": "x",
+  "imgKey": "d_bill",
+  "id": "Do the tug test. Damaged stems break off at the base with little effort and have sawdust-like frass on the ends. From above, look for spotty dead areas that spread."
+ },
+ {
+  "n": "Mole cricket",
+  "lat": "Churned, bare ground",
+  "type": "x",
+  "imgKey": "d_mole",
+  "id": "Loose, spongy soil with bare and dead areas and pencil-sized holes. Tunneling tears the roots away from the soil. This is mostly a southern pest."
+ },
+ {
+  "n": "Cutworm",
+  "lat": "Plants cut at the soil line",
+  "type": "x",
+  "imgKey": "d_cut",
+  "id": "The caterpillar hides in the soil by day and cuts plants off at night. This photo is from a crop field, but the cut looks the same. In turf, look for small round dead spots with cut blades."
+ },
+ {
+  "n": "Spittlebug",
+  "lat": "Froth down in the grass",
+  "type": "x",
+  "imgKey": "d_spit",
+  "id": "Part the grass and look for a white, foamy blob near the soil. Grass around it may be yellow or wilted."
+ },
+ {
+  "n": "Annual bluegrass weevil",
+  "lat": "Yellow spots in short turf",
+  "type": "x",
+  "imgKey": "d_abw",
+  "id": "Small yellow spots that grow together, mostly on very short annual bluegrass such as golf greens. You are not likely to see this on a home lawn."
+ }
 ];
 
 var pestQuiz = [
@@ -2173,7 +2429,7 @@ var INNER = {
   bw:   ['bw-id','bw-timing','bw-products','bw-quiz'],
   gw:   ['gw-id','gw-timing','gw-products','gw-quiz'],
   sg:   ['sg-id','sg-compare','sg-timing','sg-products','sg-quiz'],
-  lg:   ['lg-id','lg-summer','lg-help','lg-quiz'],
+  lg:   ['lg-id','lg-warm','lg-heat','lg-summer','lg-help','lg-quiz'],
   pest: ['pest-id','pest-damage','pest-timing','pest-quiz'],
   dis:  ['dis-id','dis-conditions','dis-timing','dis-quiz'],
   ts:   ['ts-id','ts-plant','ts-timing','ts-quiz'],
@@ -2279,7 +2535,7 @@ function lgBody(body, w) {
   function add(tag,cls,txt){var e=document.createElement(tag); e.className=cls; e.textContent=txt; body.appendChild(e);}
   add('div','iname',w.n); add('div','isub',w.lat);
   if(w.type==='x') return;
-  add('span','badge '+({holds:'bg',dormant:'ba',dies:'br'})[w.type],({holds:'Holds up best',dormant:'Goes dormant',dies:'Often thins or dies'})[w.type]);
+  add('span','badge '+({holds:'bg',dormant:'ba',dies:'br',warm:'bb'})[w.type],({holds:'Holds up best',dormant:'Goes dormant',dies:'Often thins or dies',warm:'Loves heat, brown in winter'})[w.type]);
 }
 
 function sgBody(body, w) {
@@ -2324,6 +2580,7 @@ function buildDetail(det, item) {
   if(item.host) html += '<div class="drow" style="margin-top:6px;"><span class="dlbl">Grass affected:</span><span>'+item.host+'</span></div>';
   if(item.trig) html += '<div class="drow" style="margin-top:6px;"><span class="dlbl">Triggers:</span><span>'+item.trig+'</span></div>';
   if(item.dmg) html += '<div class="drow" style="margin-top:6px;"><span class="dlbl">Damage signs:</span><span>'+item.dmg+'</span></div>';
+  if(item.dmgKey&&IMGS[item.dmgKey]) { var dp=IMGS[item.dmgKey]; html += '<figure class="dmgfig"><img src="'+dp.url+'" alt="'+item.n+' damage" loading="lazy"><figcaption class="img-credit">Damage: '+dp.note+(dp.draw?'. ':'. Photo: ')+'<a href="'+dp.page+'" target="_blank" rel="noopener" onclick="event.stopPropagation()">'+(dp.draw?dp.credit.charAt(0).toUpperCase()+dp.credit.slice(1):dp.credit)+'</a></figcaption></figure>'; }
   if(item.summer) html += '<div class="drow" style="margin-top:6px;"><span class="dlbl">In summer:</span><span>'+item.summer+'</span></div>';
   if(item.watch) html += '<div class="drow" style="margin-top:6px;"><span class="dlbl">Watch for:</span><span>'+item.watch+'</span></div>';
   if(item.ctrl) html += '<div class="drow" style="margin-top:6px;"><span class="dlbl">Control:</span><span>'+item.ctrl+'</span></div>';
@@ -2348,7 +2605,7 @@ function filterGrid(gridId, btn, type) {
     var t=cards[i].dataset.type, h=cards[i].dataset.high;
     var show=(type==='all')||(type==='perennial'&&t==='perennial')||(type==='annual'&&t==='annual')||(type==='biennial'&&t==='biennial')
       ||(type==='subsurface'&&t==='subsurface')||(type==='surface'&&t==='surface')
-      ||(type==='hot'&&t==='hot')||(type==='cool'&&t==='cool')||(type==='high'&&h==='true')||(type==='lookalike'&&t==='lookalike')||((type==='holds'||type==='dormant'||type==='dies')&&t===type)||(type==='insect'&&t==='insect')||(type==='disease'&&t==='disease')||(type==='hard'&&cards[i].dataset.hard==='true');
+      ||(type==='hot'&&t==='hot')||(type==='cool'&&t==='cool')||(type==='high'&&h==='true')||(type==='lookalike'&&t==='lookalike')||((type==='holds'||type==='dormant'||type==='dies'||type==='warm')&&t===type)||(type==='insect'&&t==='insect')||(type==='disease'&&t==='disease')||(type==='hard'&&cards[i].dataset.hard==='true');
     cards[i].style.display=show?'':'none';
   }
 }
@@ -2635,7 +2892,7 @@ var csAppearance = {
 
 var csUpsells = [
   {title:'Core aeration',trigger:'Compacted soil, poor water infiltration, recurring plantain or knotweed, heavy clay areas',say:'"The soil in that area looks quite compacted — that\'s often why weeds keep getting a foothold there. Aeration in the fall really helps. I\'ll flag it for the office."'},
-  {title:'Overseeding',trigger:'Thin turf, bare patches, areas that struggle every summer, shaded zones with poor density',say:'"I noticed some thin areas near the back. Overseeding this fall would really help thicken that up before next season. Want me to have the office reach out?"'},
+  {title:'Overseeding',trigger:'Not on zoysia. Thin turf, bare patches, areas that struggle every summer, shaded zones with poor density',say:'"I noticed some thin areas near the back. Overseeding this fall would really help thicken that up before next season. Want me to have the office reach out?"'},
   {title:'Grub preventive',trigger:'Soft spongy turf in May-June, history of grub damage, animal digging, Japanese beetles visible on ornamentals',say:'"With the turf feeling a bit soft in that section, a preventive grub application in June or early July is worth considering. I\'ll make a note for the office."'},
   {title:'Disease management',trigger:'Recurring brown patch or dollar spot, evening irrigation habits, excess thatch',say:'"You\'ve had brown patch a couple of seasons now. A preventive fungicide application ahead of the hot weather can make a big difference. I\'ll make a note for the office."'},
   {title:'Lime application',trigger:'Moss presence, recurring dollar spot, poor fertilizer response, known acidic soil',say:'"The lawn might benefit from a lime application — if the pH is low it limits how well the fertilizer works. Worth having the office look at a soil test."'},
@@ -2800,7 +3057,7 @@ var calRows = [
   {n:'Rust watch',t:'Slow-growing, underfed lawns',b:[[14,19]],s:[[11,13]]},
   {n:'Fall pre-emergent',t:'Annual bluegrass. Not on lawns being seeded',b:[[15,16]]},
   {n:'Core aeration',t:'From about late August',b:[[15,18]],s:[[4,7]]},
-  {n:'Overseeding',t:'Weed Man window: early September to late November. Earlier is better',b:[[16,18]],s:[[19,21]]},
+  {n:'Overseeding',t:'Weed Man window: early September to late November. Earlier is better. Not on zoysia',b:[[16,18]],s:[[19,21]]},
   {n:'Dormant seeding',t:'Weed Man window: December. Seed waits and sprouts in spring',b:[[22,23]]},
   {n:'Nitrogen fertilizer',t:'Spring only if the lawn was not fed in fall (UK)',b:[[16,21]],s:[[4,7]]}
 ];
@@ -2940,9 +3197,9 @@ function copyText(txt,cb){
 // ── PHOTO CREDITS ─────────────────────────────────────────────────────────────
 function buildCredits() {
   var ul=document.getElementById('credit-list'); if(!ul) return;
-  [bwWeeds,gwWeeds,sgItems,sgClues,lgItems.slice(0,6),lgClues,lgLook,pests,diseases,tsItems].forEach(function(set){ set.forEach(function(it){
-    var d=IMGS[it.imgKey]; if(!d) return;
-    var li=document.createElement('li'); li.appendChild(document.createTextNode(it.n+': '));
+  [bwWeeds,gwWeeds,sgItems,sgClues,lgItems.slice(0,6),lgWarm,lgClues,lgLook,lgHeat,pests,pestDmg,diseases,tsItems].forEach(function(set){ set.forEach(function(it){
+    var d=IMGS[it.imgKey]; if(!d||d.draw) return;
+    var li=document.createElement('li'); li.appendChild(document.createTextNode(it.n+(/^d_/.test(it.imgKey)?' damage':'')+': '));
     var a=document.createElement('a'); a.href=d.page; a.target='_blank'; a.rel='noopener'; a.textContent=d.credit; li.appendChild(a);
     ul.appendChild(li);
   }); });
@@ -2960,7 +3217,7 @@ var SPECIES = {};
 function addSpecies(list,kind,body){list.forEach(function(it){it.key=SPECIES[it.imgKey]?kind+'_'+it.imgKey:it.imgKey; SPECIES[it.key]={it:it,kind:kind,body:body};});}
 addSpecies(bwWeeds,'leaf',bwBody); addSpecies(gwWeeds,'grass',bwBody); addSpecies(sgItems,'sedge',sgBody); addSpecies(lgItems,'lawn',lgBody);
 addSpecies(pests,'bug',pestBody); addSpecies(diseases,'dis',disBody); addSpecies(tsItems,'tree',tsBody);
-[sgClues,lgClues,lgLook].forEach(function(c){addSpecies(c,'clue',sgBody);});
+[sgClues,lgClues,lgLook,lgWarm,lgHeat,pestDmg].forEach(function(c){addSpecies(c,'clue',sgBody);});
 function imgOf(key){return IMGS[SPECIES[key]?SPECIES[key].it.imgKey:key];}
 
 function make(tag,cls,text){var e=document.createElement(tag); if(cls) e.className=cls; if(text!==undefined) e.textContent=text; return e;}
@@ -2970,8 +3227,8 @@ function pic(key,cls,noCls,alt){
 }
 function creditLine(key){
   var d=imgOf(key), p=make('div','img-credit'); if(!d) return p;
-  p.appendChild(document.createTextNode((d.note?'Shown: '+d.note+'. ':'')+'Photo: '));
-  var a=make('a','',d.credit); a.href=d.page; a.target='_blank'; a.rel='noopener'; p.appendChild(a); return p;
+  p.appendChild(document.createTextNode(d.draw?d.note+'. ':(d.note?'Shown: '+d.note+'. ':'')+'Photo: '));
+  var a=make('a','',d.draw?d.credit.charAt(0).toUpperCase()+d.credit.slice(1):d.credit); a.href=d.page; a.target='_blank'; a.rel='noopener'; p.appendChild(a); return p;
 }
 
 // ── SPECIES SHEET ─────────────────────────────────────────────────────────────
@@ -3009,13 +3266,14 @@ function closeSheet(){if(sheetPushed) history.back(); else hideSheet();}
 // Each sign lists the species (by imgKey) that show it. Based on the ID notes in this file.
 var SIGNS = {
   leaf:[
-    {q:'Flower color',o:[['Yellow','dandelion oxalis buttercup sowthistle catsear salsify wildlettuce groundsel'],['White','clover chickweed mouseear speedwell'],['Purple or blue','groundivy henbit deadnettle wildviolet speedwell thistle'],['Pink','ladysthumb thistle deadnettle']]},
+    {q:'Flower color',o:[['Yellow','dandelion oxalis buttercup sowthistle catsear salsify wildlettuce groundsel'],['White','clover chickweed mouseear speedwell dollarweed'],['Purple or blue','groundivy henbit deadnettle wildviolet speedwell thistle'],['Pink','ladysthumb thistle deadnettle']]},
     {q:'Snap the stem or a leaf',o:[['Milky white sap','dandelion catsear sowthistle wildlettuce salsify spurge'],['Yellow flower, but no milky sap','groundsel buttercup oxalis']]},
-    {q:'Leaf shape',o:[['Deep teeth or lobes','dandelion thistle catsear buttercup groundsel sowthistle'],['Spiny edges','thistle sowthistle'],['Three leaflets','clover oxalis'],['Heart-shaped','wildviolet'],['Round with scalloped edges','groundivy henbit speedwell'],['Triangular, purple at the top','deadnettle'],['Small and oval','chickweed mouseear speedwell spurge'],['Broad, with parallel veins','plantain'],['Long and narrow','ladysthumb plantain'],['Narrow, like grass','salsify']]},
-    {q:'Feel the leaf',o:[['Hairy','mouseear catsear'],['Smooth','chickweed dandelion'],['Waxy and glossy','wildviolet'],['Row of spines under the midrib','wildlettuce']]},
-    {q:'How it grows',o:[['Flat circle of leaves','dandelion plantain thistle catsear'],['Creeps or forms a mat','clover groundivy chickweed mouseear speedwell spurge'],['Tall, upright stem','sowthistle wildlettuce groundsel thistle']]},
+    {q:'Leaf shape',o:[['Deep teeth or lobes','dandelion thistle catsear buttercup groundsel sowthistle'],['Spiny edges','thistle sowthistle'],['Three leaflets','clover oxalis'],['Heart-shaped','wildviolet'],['Round with scalloped edges','groundivy henbit speedwell dollarweed'],['Triangular, purple at the top','deadnettle'],['Small and oval','chickweed mouseear speedwell spurge'],['Broad, with parallel veins','plantain'],['Long and narrow','ladysthumb plantain'],['Narrow, like grass','salsify']]},
+    {q:'Round leaf? Find where the stalk joins',o:[['Center of the leaf, like an umbrella','dollarweed'],['Notch at the leaf edge','groundivy']]},
+    {q:'Feel the leaf',o:[['Hairy','mouseear catsear'],['Smooth','chickweed dandelion'],['Waxy and glossy','wildviolet dollarweed'],['Row of spines under the midrib','wildlettuce']]},
+    {q:'How it grows',o:[['Flat circle of leaves','dandelion plantain thistle catsear'],['Creeps or forms a mat','clover groundivy chickweed mouseear speedwell spurge dollarweed'],['Tall, upright stem','sowthistle wildlettuce groundsel thistle']]},
     {q:'Stem',o:[['Square','groundivy henbit deadnettle'],['Hollow','dandelion sowthistle groundsel'],['Wiry and often branched','catsear'],['Ribbed, often purplish','groundsel'],['Reddish','ladysthumb spurge'],['Swollen joints with long bristles','ladysthumb']]},
-    {q:'Other clues',o:[['Minty smell when crushed','groundivy'],['White V on the leaf','clover'],['Dark red spot on the leaf','spurge'],['Leaves wrap around the stem','henbit sowthistle wildlettuce'],['One flower on each stem','dandelion'],['Clusters of small yellow flowers','groundsel sowthistle'],['Glossy, waxy-looking petals','buttercup'],['Green tips longer than the petals','salsify'],['Tiny star-shaped flowers','chickweed'],['Five notched petals that look like ten','mouseear'],['Seed pods that pop','oxalis']]}
+    {q:'Other clues',o:[['Minty smell when crushed','groundivy'],['White V on the leaf','clover'],['Dark red spot on the leaf','spurge'],['Leaves wrap around the stem','henbit sowthistle wildlettuce'],['One flower on each stem','dandelion'],['Clusters of small yellow flowers','groundsel sowthistle'],['Glossy, waxy-looking petals','buttercup'],['Green tips longer than the petals','salsify'],['Tiny star-shaped flowers','chickweed'],['Five notched petals that look like ten','mouseear'],['Seed pods that pop','oxalis'],['Spot that stays wet','dollarweed']]}
   ],
   grass:[
     {q:'Roll the stem in your fingers',o:[['Triangular','nutsedge s_purple s_kyllinga s_annual s_shining s_false'],['Round and wiry','s_rush'],['Flattened base','goosegrass foxtail barnyard orchard'],['Reddish base','foxtail barnyard s_kyllinga']]},
@@ -3039,12 +3297,14 @@ var SIGNS = {
     {q:'What else is going on',o:[['Animals digging or birds feeding','whitegrub sodwebworm'],['Spread within hours or days','pythium armyworm'],['Shade','powderymild'],['Hot, dry, sunny spot','chinchbug'],['Soggy soil','pythium pythiumroot'],['Low nitrogen','dollarspot redthread rust'],['Newly seeded lawn','grayleaf rust'],['Only annual bluegrass is thinning, in spring','abweevil']]}
   ],
   lawn:[
-    {q:'Leaf tip',o:[['Boat-shaped','l_kbg l_triv lawn_poaannua'],['Pointed','l_tttf l_prg l_bent'],['Needle-like','l_ff']]},
-    {q:'Slice or roll the shoot',o:[['Flat: new leaf is folded','l_kbg l_prg l_ff l_triv lawn_poaannua'],['Round: new leaf is rolled','l_tttf l_bent']]},
-    {q:'Blade',o:[['Stiff, heavy ribs, rough edges','l_tttf'],['Two light lines down the middle','l_kbg'],['Shiny back, fine ribs, one main vein','l_prg'],['Thin as a pine needle','l_ff'],['Soft and blue-green','l_bent'],['Shiny, light yellow-green','l_triv'],['Light green, often wrinkled','lawn_poaannua']]},
+    {q:'Leaf tip',o:[['Boat-shaped','l_kbg l_triv lawn_poaannua'],['Pointed','l_tttf l_prg l_bent l_berm l_zoy'],['Needle-like','l_ff']]},
+    {q:'Slice or roll the shoot',o:[['Flat: new leaf is folded','l_kbg l_prg l_ff l_triv lawn_poaannua l_berm'],['Round: new leaf is rolled','l_tttf l_bent l_zoy']]},
+    {q:'Blade',o:[['Stiff, heavy ribs, rough edges','l_tttf'],['Two light lines down the middle','l_kbg'],['Shiny back, fine ribs, one main vein','l_prg'],['Thin as a pine needle','l_ff'],['Soft and blue-green','l_bent'],['Shiny, light yellow-green','l_triv'],['Light green, often wrinkled','lawn_poaannua'],['Fine and soft, no clear middle vein','l_berm'],['Stiff, pushes back against your hand','l_zoy']]},
     {q:'Base of the plant',o:[['Purple or pink','l_prg l_ff']]},
-    {q:'How it spreads',o:[['Clumps','l_tttf l_prg l_ff lawn_poaannua'],['Underground rhizomes','l_kbg'],['Runners on top of the soil','l_bent l_triv']]},
-    {q:'What it does in summer',o:[['Stays green the longest','l_tttf'],['Goes brown early','l_kbg'],['Thins or dies in patches','l_prg'],['Turns reddish, then brown','l_triv'],['Dies and leaves bare spots','lawn_poaannua'],['Puffy patches the mower scalps','l_bent']]}
+    {q:'How it spreads',o:[['Clumps','l_tttf l_prg l_ff lawn_poaannua'],['Underground rhizomes','l_kbg'],['Soft runners on top of the soil','l_bent l_triv'],['Tough runners above and below ground','l_berm l_zoy']]},
+    {q:'Tough runner? Look at the shoots',o:[['Lean at about 45 degrees','l_berm'],['Stand straight up','l_zoy'],['Dry, papery husks at the joints','l_zoy']]},
+    {q:'Seedhead',o:[['3 to 5 thin fingers','l_berm'],['One single spike','l_zoy'],['White, even in a mowed lawn','lawn_poaannua']]},
+    {q:'Through the year',o:[['Tan all winter','l_berm l_zoy'],['Thrives in summer heat','l_berm l_zoy'],['Stays green the longest','l_tttf'],['Goes brown early','l_kbg'],['Thins or dies in patches','l_prg'],['Turns reddish, then brown','l_triv'],['Dies and leaves bare spots','lawn_poaannua'],['Puffy patches the mower scalps','l_bent']]}
   ],
   tree:[
     {q:'What is the plant?',o:[['Arborvitae or juniper','t_bagworm t_mites t_cedarrust'],['Ash','t_eab t_anthracnose'],['Azalea or rhododendron','t_lacebug'],['Birch','t_bbb t_jbeetle'],['Boxwood','t_leafminer t_boxblight t_boxmoth'],['Cherry or plum','t_tentcat t_blackknot t_jbeetle'],['Crabapple or apple','t_scab t_cedarrust t_fireblight t_jbeetle t_tentcat t_mildew'],['Dogwood','t_anthracnose t_mildew'],['Euonymus','t_escale t_mites'],['Hickory or elm','t_webworm'],['Lilac or hydrangea','t_mildew'],['Magnolia','t_mscale'],['Maple','t_tarspot t_gall t_anthracnose t_aphid t_webworm t_slf t_jbeetle'],['Oak','t_oakwilt t_gall t_anthracnose t_mildew'],['Ornamental pear','t_fireblight t_cedarrust'],['Pine','t_diplodia t_bagworm'],['Rose','t_blackspot t_rosette t_jbeetle t_aphid t_mildew t_slf t_mites'],['Spruce','t_needlecast t_mites t_bagworm'],['Sycamore','t_anthracnose'],['Tree of heaven','t_slf']]},
@@ -3062,6 +3322,7 @@ var LOOKALIKES = [
   {a:'crabgrass',b:'goosegrass',x:['Light green all the way through','Seedhead has separate, finger-like spikes'],y:['White or silver, flattened center','Seedhead looks like a zipper']},
   {a:'clover',b:'oxalis',x:['White V on each leaflet','White, globe-shaped flowers'],y:['Heart-shaped leaflets, often purplish','Yellow flowers and popping seed pods']},
   {a:'groundivy',b:'henbit',x:['Creeps along the ground','Strong mint smell when crushed'],y:['Upper leaves wrap around the stem','Winter annual, seen in early spring']},
+  {a:'groundivy',b:'dollarweed',x:['Stalk joins at a notch on the leaf edge','Square stem, minty when crushed'],y:['Stalk joins the center of the leaf, like an umbrella','Shiny leaf, wet soil, no mint smell']},
   {a:'whitegrub',b:'billbug',x:['Grub has 3 pairs of legs near the head','Turf lifts in sheets'],y:['Grub has no legs','Stems pull out, with sawdust at the base']},
   {a:'brownpatch',b:'grayleaf',x:['Dark smoke ring in early morning','Circular to irregular patches'],y:['Leaf tips twist like a fishhook','General browning, not neat patches']},
   {a:'brownpatch',b:'dollarspot',x:['Patches 6 inches to several feet','Tan spots with dark brown edges'],y:['Spots 2 to 4 inches across','Hourglass-shaped spots on the blade']},
@@ -3074,6 +3335,7 @@ var LOOKALIKES = [
   {a:'nutsedge',b:'s_kyllinga',x:['Scattered plants that shoot above the lawn','Golden seedhead'],y:['Dense, low, spreading mat','Small green ball sitting on three leaves']},
   {a:'nutsedge',b:'s_false',x:['Round nutlets on the roots','Golden seedhead'],y:['Swollen base, no nutlets','Seedheads like small bottlebrushes']},
   {a:'l_kbg',b:'l_prg',x:['Boat-shaped tip','Two light lines down the middle'],y:['Pointed tip','Shiny back and purple-pink base']},
+  {a:'l_berm',b:'l_zoy',x:['Soft blades, runner shoots lean about 45 degrees','Seedhead has 3 to 5 thin fingers'],y:['Stiff blades, runner shoots stand straight up','Seedhead is one single spike']},
   {a:'l_bent',b:'l_triv',x:['Sharp tip, soft blue-green blade','New leaf is rolled in the bud'],y:['Boat-shaped tip, shiny yellow-green blade','New leaf is folded in the bud']},
   {a:'t_webworm',b:'t_tentcat',x:['Late summer','Webs around the ends of branches'],y:['Early spring','Silk tent in the fork of branches']},
   {a:'t_leafminer',b:'t_boxblight',x:['Puffy blisters under the leaf','Larvae show when held to the light'],y:['Narrow black streaks on green stems','Sudden leaf drop from the bottom up']},
@@ -3103,7 +3365,7 @@ function renderFinder(){
     });
     f.appendChild(c); q.appendChild(f);
   });
-  document.getElementById('find-dormant').style.display=finder.kind==='dmg'?'':'none';
+  document.getElementById('find-heat').style.display=document.getElementById('find-dormant').style.display=finder.kind==='dmg'?'':'none';
   document.getElementById('find-tree').style.display=finder.kind==='tree'?'':'none';
   renderMatches();
 }
@@ -3124,7 +3386,8 @@ function renderMatches(){
 function speciesRow(key,match){
   var s=SPECIES[key], b=make('button','photo-card'); b.type='button';
   b.dataset.type=s.it.type||s.it.season||''; b.dataset.high=s.it.high?'true':'false'; b.dataset.hard=s.it.hard?'true':'false';
-  b.appendChild(pic(key,'thumb','nothumb'));
+  // Lawn damage results show the damage picture instead of the insect.
+  b.appendChild(pic(match&&finder.kind==='dmg'&&s.it.dmgKey||key,'thumb','nothumb'));
   var c=make('span','card-body'); s.body(c,s.it);
   if(match) c.insertBefore(make('div','match',match),c.children[1]);
   b.appendChild(c); b.onclick=function(){openSpecies(key);}; return b;
@@ -3144,7 +3407,7 @@ function renderPairs(kinds){
       var d=make('div'), b=make('button'), u=make('ul'); b.type='button';
       b.appendChild(pic(s[0],'thumb','nothumb')); b.appendChild(make('span','iname',SPECIES[s[0]].it.n)); b.onclick=function(){openSpecies(s[0]);};
       s[1].forEach(function(t){u.appendChild(make('li','',t));}); d.appendChild(b);
-      var im=imgOf(s[0]); if(im&&!/^s_/.test(s[0])&&/adult|unmown|seedhead|zoysia|Augustine|magnified/i.test(im.note)) u.insertBefore(make('li','','Photo shows: '+lower(im.note.replace(/ \(cropped\)/,''))),u.firstChild);
+      var im=imgOf(s[0]); if(im&&!/^s_/.test(s[0])&&/adult|unmown|seedhead|on zoysia|Augustine|magnified/i.test(im.note)) u.insertBefore(make('li','','Photo shows: '+lower(im.note.replace(/ \(cropped\)/,''))),u.firstChild);
       d.appendChild(u); g.appendChild(d);
     });
     p.appendChild(g); w.appendChild(p);
@@ -3241,7 +3504,7 @@ var LEARN = [
   {m:'broadleaf',k:'bw',n:'Broadleaf weeds',d:bwWeeds.length+' weeds, timing, and products',img:'dandelion'},
   {m:'grassy',k:'gw',n:'Grassy weeds',d:gwWeeds.length+' weeds, timing, and products',img:'crabgrass'},
   {m:'sedges',k:'sg',n:'Sedges',d:'6 sedges, a look-alike, and product ratings',img:'nutsedge'},
-  {m:'lawn',k:'lg',n:'Lawn grasses and summer stress',d:'7 grasses, and whether brown means dead',img:'l_brown'},
+  {m:'lawn',k:'lg',n:'Lawn grasses and summer stress',d:lgItems.length+' grasses, heat stress, and dormant or dead',img:'l_brown'},
   {m:'pests',k:'pest',n:'Lawn pests',d:pests.length+' pests and the damage they do',img:'whitegrub'},
   {m:'disease',k:'dis',n:'Lawn diseases',d:diseases.length+' diseases and what triggers them',img:'redthread'},
   {m:'trees',k:'ts',n:'Trees and shrubs',d:tsItems.length+' problems, for reference',img:'t_bagworm'},
@@ -3335,6 +3598,7 @@ function init() {
   document.getElementById('sheet').addEventListener('click',function(e){if(e.target===this) closeSheet();});
   buildGrid('bw-grid', bwWeeds, bwBody);
   buildGrid('pest-grid', pests, pestBody);
+  buildGrid('pest-dpics', pestDmg, lgBody);
   buildGrid('ts-grid', tsItems, tsBody);
   buildGrid('dis-grid', diseases, disBody);
   buildProducts('bw-prod-list', bwProds);
@@ -3350,6 +3614,8 @@ function init() {
   buildGrid('lg-grid', lgItems, lgBody);
   buildGrid('lg-clues', lgClues, lgBody);
   buildGrid('lg-look', lgLook, lgBody);
+  buildGrid('lg-hpics', lgHeat, lgBody);
+  buildGrid('lg-wpics', lgWarm, lgBody);
   buildTimingList('lg-timing-list', lgTiming);
   initQuiz('lg', lgQuiz);
   buildCredits();
