@@ -1,6 +1,6 @@
 // Saves the training on the device. Opens the saved copy right away, then checks for a
 // newer one in the background, so updates show the next time it is opened.
-var CACHE = 'wm-training-v6';
+var CACHE = 'wm-training-v6-2';
 var FILES = ['./', './index.html', './manifest.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', function (e) {
